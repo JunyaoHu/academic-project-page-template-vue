@@ -39,4 +39,4 @@ Direct runtime package manifests identify Apache ECharts as Apache-2.0 and the o
 
 ## Community previews
 
-The four local review screenshots in docs/community show [SePer](https://sepermetric.github.io/), [AuraLuxMuse](https://auraluxmuse.github.io/), [PCD](https://koorye.github.io/PCD/) and [InSpire](https://koorye.github.io/Inspire/). Confirm screenshot reuse before distribution.
+The local screenshot in docs/community shows [SePer](https://sepermetric.github.io/). Confirm screenshot reuse before distribution.

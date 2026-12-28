@@ -8,7 +8,7 @@
 
 [**v2 重大更新**](#更新日志) · [用 AI 建站](#用-ai-建站) · [手动搭建](#手动搭建) · [组件指南](skills/academic-project-page/references/components.md)
 
-[官方案例](#官方案例) · [社区作品](#社区作品) · [深度重构](#深度重构)
+[官方案例](#官方案例) · [社区作品](#社区作品)
 
 ## 官方案例
 
@@ -34,25 +34,6 @@
 </table>
 
 > **用 v2 做了论文主页？** [推荐你的作品](EXAMPLES.md)，告诉我们读者最值得尝试的一处交互。
-
-## 深度重构
-
-**Evolved from Paperform** · 这些项目从早期模板起步，后来由各自团队重新设计。点击截图访问现站，点击源码链接回看变化。
-
-<table>
-<tr>
-<td width="40%"><a href="https://auraluxmuse.github.io/"><img src="docs/community/auraluxmuse.jpg" alt="AuraLuxMuse · 舞台灯光 · 独立静态站"></a></td>
-<td><strong><a href="https://auraluxmuse.github.io/">AuraLuxMuse ↗</a></strong><br><sub>舞台灯光 · 独立静态站</sub><p>深色画布让灯光成为主角。并排的流程图展示了设计师如何从音乐出发，以及模型接手了哪些步骤。</p><a href="https://github.com/AuraLuxMuse/auraluxmuse.github.io/blob/legacy-main/README.md">查看旧版 Vue 项目说明</a></td>
-</tr>
-<tr>
-<td width="40%"><a href="https://koorye.github.io/PCD/"><img src="docs/community/pcd.jpg" alt="PCD · 机器人控制 · 遮挡对比"></a></td>
-<td><strong><a href="https://koorye.github.io/PCD/">PCD ↗</a></strong><br><sub>机器人控制 · 遮挡对比</sub><p>同一个机器人场景，遮住目标物体会怎样？四格画面先展示输入差异，读者再往下看动作结果。</p><a href="https://github.com/Koorye/PCD/commit/6c624c30">查看页面重构提交</a></td>
-</tr>
-<tr>
-<td width="40%"><a href="https://koorye.github.io/Inspire/"><img src="docs/community/inspire.jpg" alt="InSpire · 机器人控制 · 空间推理"></a></td>
-<td><strong><a href="https://koorye.github.io/Inspire/">InSpire ↗</a></strong><br><sub>机器人控制 · 空间推理</sub><p>与 PCD 共用一套版式，InSpire 却从一段机器人操作场景讲起。读者可以沿着空间指令，逐项对照模型的动作。</p><a href="https://github.com/Koorye/Inspire/commit/53c5c760">查看页面重构提交</a></td>
-</tr>
-</table>
 
 ## 在本地体验官方案例
 
