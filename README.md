@@ -6,17 +6,17 @@
 
 Paperform turns a manuscript and its figures into a Vue research page with the help of your coding assistant. Start with a local preview, inspect the evidence, and keep the source.
 
-[**Live demo ↗**](https://junyaohu.github.io/academic-project-page-template-vue/v2/) · [Start with AI](#start-with-ai) · [Build by hand](#build-by-hand) · [Community](#built-with-paperform) · [Changelog](#changelog)
+[**Live demo ↗**](https://junyaohu.github.io/academic-project-page-template-vue/) · [Start with AI](#start-with-ai) · [Build by hand](#build-by-hand) · [Community](#built-with-paperform) · [Changelog](#changelog)
 
 ## Official Examples
 
-[![Two paper designs. An editorial outfit viewer and a cinematic emotion explorer.](docs/gallery.png)](https://junyaohu.github.io/academic-project-page-template-vue/v2/#examples)
+[![Two paper designs. An editorial outfit viewer and a cinematic emotion explorer.](docs/gallery.png)](https://junyaohu.github.io/academic-project-page-template-vue/#examples)
 
-**[Garments2Look ↗](https://junyaohu.github.io/academic-project-page-template-vue/v2/examples/garments2look/)** · CVPR 2026 · Outfit-level virtual try-on
+**[Garments2Look ↗](https://junyaohu.github.io/academic-project-page-template-vue/examples/garments2look/)** · CVPR 2026 · Outfit-level virtual try-on
 
 Pick an outfit and move the magnifier to compare coat openings and bag straps across three methods and a reference photograph. [Paper](https://arxiv.org/abs/2603.14153) · [Full layout](docs/garments2look.jpg)
 
-**[Emotion-Director ↗](https://junyaohu.github.io/academic-project-page-template-vue/v2/examples/emotion-director/)** · IEEE TAFFC 2026 · Affective image generation
+**[Emotion-Director ↗](https://junyaohu.github.io/academic-project-page-template-vue/examples/emotion-director/)** · IEEE TAFFC 2026 · Affective image generation
 
 Keep the subject fixed and switch emotions. Explore eight examples alongside their rewritten prompts, then compare three pairs of artistic treatments. [Journal record](https://doi.org/10.1109/TAFFC.2026.3734474) · [Full layout](docs/emotion-director.jpg)
 
@@ -45,7 +45,7 @@ npm run showcase
 npm run preview:showcase
 ~~~
 
-Open [the gallery](http://127.0.0.1:5191/#examples), [Garments2Look](http://127.0.0.1:5191/examples/garments2look/), [Emotion-Director](http://127.0.0.1:5191/examples/emotion-director/) or [this README](http://127.0.0.1:5191/readme/). The showcase is a separate local build. It leaves your own paper and the normal Pages build alone.
+Open [the gallery](http://127.0.0.1:5191/#examples), [Garments2Look](http://127.0.0.1:5191/examples/garments2look/), [Emotion-Director](http://127.0.0.1:5191/examples/emotion-director/) or [this README](http://127.0.0.1:5191/readme/). The local showcase uses its own build directory. It leaves your own paper and the normal Pages build alone.
 
 ## Start with AI
 
@@ -111,7 +111,7 @@ Set PW_CHANNEL to msedge to use installed Edge. Verification checks the manifest
 | npm run showcase | Bilingual README, gallery and both studies in dist-showcase |
 | npm test | Browser checks for the selected dist |
 
-The workflow checks pull requests and pushes. A successful push build on main publishes dist to gh-pages. GitHub project paths are detected automatically. Set VITE_BASE to / for a custom root domain or /repo/ for a subpath. Provide a canonical URL ending in a slash for social image resolution. See [showcase notes](examples/README.md) before preparing a separate multi-page deployment.
+This repository publishes the full showcase to GitHub Pages after checks pass on `v2`. In your own repository, the `main` workflow publishes `dist` to `gh-pages`. GitHub project paths are detected automatically. Set VITE_BASE to / for a custom root domain or /repo/ for a subpath. Provide a canonical URL ending in a slash for social image resolution. See [showcase notes](examples/README.md) before preparing a separate multi-page deployment.
 
 ## Changelog
 

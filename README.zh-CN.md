@@ -6,17 +6,17 @@
 
 把论文和配图交给 AI 编程助手，让它围绕研究问题设计一个 Vue 网站。你可以先在本地预览，逐项核对页面内容与论文原文，再决定是否发布。网站源码保留在你的项目里。
 
-[**在线演示 ↗**](https://junyaohu.github.io/academic-project-page-template-vue/v2/) · [用 AI 建站](#用-ai-建站) · [手动搭建](#手动搭建) · [社区作品](#社区作品) · [更新日志](#更新日志)
+[**在线演示 ↗**](https://junyaohu.github.io/academic-project-page-template-vue/) · [用 AI 建站](#用-ai-建站) · [手动搭建](#手动搭建) · [社区作品](#社区作品) · [更新日志](#更新日志)
 
 ## 官方案例
 
-[![两种论文展示方式。左侧是可逐件查看的穿搭对比，右侧是电影风格的情绪探索。](docs/gallery.png)](https://junyaohu.github.io/academic-project-page-template-vue/v2/#examples)
+[![两种论文展示方式。左侧是可逐件查看的穿搭对比，右侧是电影风格的情绪探索。](docs/gallery.png)](https://junyaohu.github.io/academic-project-page-template-vue/#examples)
 
-**[Garments2Look ↗](https://junyaohu.github.io/academic-project-page-template-vue/v2/examples/garments2look/)** · CVPR 2026 · 整套穿搭虚拟试衣
+**[Garments2Look ↗](https://junyaohu.github.io/academic-project-page-template-vue/examples/garments2look/)** · CVPR 2026 · 整套穿搭虚拟试衣
 
 选一套穿搭，移动放大镜，对照三种方法和真实照片中的外套开合与包带细节。[论文](https://arxiv.org/abs/2603.14153) · [完整截图](docs/garments2look.jpg)
 
-**[Emotion-Director ↗](https://junyaohu.github.io/academic-project-page-template-vue/v2/examples/emotion-director/)** · IEEE TAFFC 2026 · 情绪图像生成
+**[Emotion-Director ↗](https://junyaohu.github.io/academic-project-page-template-vue/examples/emotion-director/)** · IEEE TAFFC 2026 · 情绪图像生成
 
 保持主体不变，切换情绪，对照八个示例和改写后的提示词，再比较三组艺术风格。[期刊记录](https://doi.org/10.1109/TAFFC.2026.3734474) · [完整截图](docs/emotion-director.jpg)
 
@@ -111,7 +111,7 @@ npm run preview
 | `npm run showcase` | 将双语 README、展示区和两个案例构建到 `dist-showcase` |
 | `npm test` | 在浏览器中测试当前的 `dist` 构建产物 |
 
-工作流会检查拉取请求和推送。推送到 `main` 且构建成功后，工作流会将 `dist` 发布到 `gh-pages`。系统会自动识别 GitHub 项目路径。自定义域名根目录可将 `VITE_BASE` 设为 `/`，部署在子目录时可设为 `/repo/`。请提供以斜杠结尾的规范网址，确保社交分享图片路径能正确解析。若要单独部署多页面展示站，请先阅读[展示站说明](examples/README.md)。
+本仓库推送到 `v2` 且通过检查后，完整展示站会自动部署到 GitHub Pages。使用模板创建自己的仓库时，`main` 工作流会将 `dist` 发布到 `gh-pages`。系统会自动识别 GitHub 项目路径。自定义域名根目录可将 `VITE_BASE` 设为 `/`，部署在子目录时可设为 `/repo/`。请提供以斜杠结尾的规范网址，确保社交分享图片路径能正确解析。若要单独部署多页面展示站，请先阅读[展示站说明](examples/README.md)。
 
 ## 更新日志
 

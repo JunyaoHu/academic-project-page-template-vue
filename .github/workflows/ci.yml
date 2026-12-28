@@ -25,14 +25,52 @@ jobs:
       - name: Test selected site
         run: npm run verify
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository != 'JunyaoHu/academic-project-page-template-vue'
         with:
           name: site
           path: dist
           retention-days: 1
+      - name: Build the public showcase
+        if: github.event_name == 'push' && github.ref == 'refs/heads/v2' && github.repository == 'JunyaoHu/academic-project-page-template-vue'
+        env:
+          VITE_BASE: /academic-project-page-template-vue/
+        run: |
+          npm run showcase
+          node scripts/pages.mjs
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push' && github.ref == 'refs/heads/v2' && github.repository == 'JunyaoHu/academic-project-page-template-vue'
+        with:
+          path: dist-showcase
+  publish-showcase:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/v2' && github.repository == 'JunyaoHu/academic-project-page-template-vue'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: paperform-pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Check for a newer push
+        id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/commits/v2" --jq .sha)" = "$GITHUB_SHA" ]; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy to GitHub Pages
+        if: steps.latest.outputs.current == 'true'
+        id: pages
+        uses: actions/deploy-pages@v5
   deploy:
     needs: verify
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository != 'JunyaoHu/academic-project-page-template-vue'
     runs-on: ubuntu-latest
     permissions:
       contents: write

@@ -17,7 +17,7 @@ const html=marked.parse(md)
   .replace(/<h2>([^<]+)<\/h2>/g,(_,title)=>'<h2 id="'+title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-')+'">'+title+'</h2>')
   .replace(/(src|href)="(docs\/|examples\/)/g,'$1="../$2')
   .replace(/href="(?!https?:|#|\.\.\/)([^"]+\.md)"/g,'href="../$1"')
-  .replaceAll('https://junyaohu.github.io/academic-project-page-template-vue/v2/','../')
+  .replaceAll('https://junyaohu.github.io/academic-project-page-template-vue/','../')
   .replaceAll('http://127.0.0.1:5191/','../')
   .replaceAll('href="../examples/"','href="../#examples"')
 writeFileSync('dist-showcase/readme/'+(submit?'submit.html':release?(zh?'release-zh.html':'release.html'):(zh?'zh.html':'index.html')),`<!doctype html><html lang="${zh?'zh-CN':'en'}" ><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paperform · ${submit?'Submit a site · 推荐作品':release?(zh?'v2.0 更新说明':'v2.0 Release Notes'):(zh?'中文说明':'README')}</title>
