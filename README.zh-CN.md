@@ -6,7 +6,7 @@
 
 把论文和配图交给 AI 编程助手，让它围绕研究问题设计一个 Vue 网站。你可以先在本地预览，逐项核对页面内容与论文原文，再决定是否发布。网站源码保留在你的项目里。
 
-[用 AI 建站](#用-ai-建站) · [手动搭建](#手动搭建) · [组件指南](skills/academic-project-page/references/components.md) · [社区作品](EXAMPLES.md)
+[**v2 重大更新**](#更新日志) · [用 AI 建站](#用-ai-建站) · [手动搭建](#手动搭建) · [组件指南](skills/academic-project-page/references/components.md) · [社区作品](EXAMPLES.md)
 
 [![两种论文展示方式。左侧是可逐件查看的穿搭对比，右侧是电影风格的情绪探索。](docs/gallery.png)](examples/)
 
@@ -97,6 +97,19 @@ npm run preview
 | `npm test` | 在浏览器中测试当前的 `dist` 构建产物 |
 
 工作流会检查拉取请求和推送。推送到 `main` 且构建成功后，工作流会将 `dist` 发布到 `gh-pages`。系统会自动识别 GitHub 项目路径。自定义域名根目录可将 `VITE_BASE` 设为 `/`，部署在子目录时可设为 `/repo/`。请提供以斜杠结尾的规范网址，确保社交分享图片路径能正确解析。若要单独部署多页面展示站，请先阅读[展示站说明](examples/README.md)。
+
+## 更新日志
+
+### 2026-12-29 · Paperform v2 重大更新（本地预览，尚未发布）
+
+现在可以从论文 PDF 和配图开始，让 AI 编程助手根据论文的核心问题设计主页。也可以只写一个 `paper.json`，手动配置页面。
+
+- **从论文到网页**　新增建站 Skill，指导助手核对论文版本、作者顺序、图号和主页链接，再决定用哪张图、哪种交互来讲清研究结果。
+- **两篇论文，两种设计**　[Garments2Look](examples/garments2look/) 用放大镜对比穿搭细节，[Emotion-Director](examples/emotion-director/) 让读者切换情绪、对照提示词与图像。两个案例都能在本地运行。
+- **交互与排版**　支持同步对比视频、分享当前图例状态和切换明暗模式。优化拖动手感，修复视频偏移、公式区域出现多余滚动条的问题，统一 Markdown 代码和 BibTeX 字体。
+- **构建与检查**　按需加载组件和素材，增加配置校验与桌面、移动布局测试。案例展示站单独构建。
+
+**旧版迁移提醒**　v2 调整了组件目录和页面入口。若你曾直接修改 `src/components/sections/Title.vue` 等文件，请保留旧站副本，在新目录中按[配置说明](skills/academic-project-page/references/content.md)迁移内容和素材。自定义组件需逐项适配，预览确认后再替换旧站。
 
 ## 参与贡献与署名
 

@@ -6,7 +6,7 @@
 
 Paperform turns a manuscript and its figures into a Vue research page with the help of your coding assistant. Start with a local preview, inspect the evidence, and keep the source.
 
-[Start with AI](#start-with-ai) · [Build by hand](#build-by-hand) · [Component guide](skills/academic-project-page/references/components.md) · [Community sites](EXAMPLES.md)
+[**What’s new in v2**](#changelog) · [Start with AI](#start-with-ai) · [Build by hand](#build-by-hand) · [Component guide](skills/academic-project-page/references/components.md) · [Community sites](EXAMPLES.md)
 
 [![Two paper designs. An editorial outfit viewer and a cinematic emotion explorer.](docs/gallery.png)](examples/)
 
@@ -97,6 +97,19 @@ Set PW_CHANNEL to msedge to use installed Edge. Verification checks the manifest
 | npm test | Browser checks for the selected dist |
 
 The workflow checks pull requests and pushes. A successful push build on main publishes dist to gh-pages. GitHub project paths are detected automatically. Set VITE_BASE to / for a custom root domain or /repo/ for a subpath. Provide a canonical URL ending in a slash for social image resolution. See [showcase notes](examples/README.md) before preparing a separate multi-page deployment.
+
+## Changelog
+
+### 2026-12-29 · Paperform v2 major update (local preview, unreleased)
+
+Start with a paper PDF and figures. Your coding assistant can design the page around the paper’s central question, or you can configure the site yourself in `paper.json`.
+
+- **From paper to page.** The new authoring skill guides your assistant through publication versions, author order, figure numbers and homepage links before it selects a figure and an interaction to explain the result.
+- **Two working examples.** Inspect outfit details with the magnifier in [Garments2Look](examples/garments2look/) or switch emotions and compare prompts with images in [Emotion-Director](examples/emotion-director/). Both run locally.
+- **Interaction and typography.** Compare synchronized videos, share the current figure state and switch between light and dark modes. The divider moves more smoothly, videos stay centered, equations have room to render and Markdown code shares a typeface with BibTeX.
+- **Build and verification.** Load components and assets as needed, validate the manifest and test desktop and mobile layouts. The showcase builds separately.
+
+**Migrating an existing site?** The component layout and page entry points have changed. If you edited files such as `src/components/sections/Title.vue` directly, keep a copy of your site. Move content and assets into a fresh checkout using the [manifest guide](skills/academic-project-page/references/content.md). Adapt custom components individually and preview before replacing your site.
 
 ## Contribute and credit
 
