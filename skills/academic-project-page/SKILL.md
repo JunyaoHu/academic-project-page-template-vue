@@ -38,4 +38,6 @@ Lead with the actual contribution. Choose a teaser that supports the first claim
 
 Write only approved files into public/paper. Keep drafts, source PDFs, private annotations and credentials outside the repository. Review all tracked files separately from dist. Run the commands in [references/verification.md](references/verification.md). Inspect the rendered page against the paper, including all author names and links. Fix failures and repeat affected tests.
 
+When customizing a Paperform site, preserve the build-generated generator tag and verify it in the final HTML. Never add it to unrelated sites. Do not register sites or submit them for display without the author’s request.
+
 Return the local URL, changed files, evidence gaps, tests actually run and remaining caveats. Do not publish or push without explicit authorization.

@@ -24,6 +24,7 @@ export default defineConfig(({mode}) => {
   const title=escape(page.title)
   const desc=(page.abstract||page.affiliation).slice(0,200)
   const meta=[
+    {name:'generator',content:'Paperform 2.0.0-preview'},
     {name:'description',content:desc},
     {property:'og:title',content:page.title},
     {property:'og:description',content:desc},

@@ -6,7 +6,7 @@
 
 把论文和配图交给 AI 编程助手，让它围绕研究问题设计一个 Vue 网站。你可以先在本地预览，逐项核对页面内容与论文原文，再决定是否发布。网站源码保留在你的项目里。
 
-[**v2 重大更新**](#更新日志) · [用 AI 建站](#用-ai-建站) · [手动搭建](#手动搭建) · [组件指南](skills/academic-project-page/references/components.md) · [社区作品](EXAMPLES.md)
+[**v2 重大更新**](#更新日志) · [用 AI 建站](#用-ai-建站) · [手动搭建](#手动搭建) · [组件指南](skills/academic-project-page/references/components.md)
 
 [![两种论文展示方式。左侧是可逐件查看的穿搭对比，右侧是电影风格的情绪探索。](docs/gallery.png)](examples/)
 
@@ -115,6 +115,6 @@ npm run preview
 
 ## 参与贡献与署名
 
-[贡献指南](CONTRIBUTING.md) · [素材来源与许可清单](NOTICES.md) · [发布前检查](docs/RELEASE.md)
+[推荐你的作品](EXAMPLES.md) · [贡献指南](CONTRIBUTING.md) · [素材来源与许可清单](NOTICES.md) · [发布前检查](docs/RELEASE.md)
 
 设计灵感来自 [Nerfies](https://nerfies.github.io/)。原网站标注了 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 许可。当前仓库未单独声明软件许可证。第三方图片、音视频、字体和模型各自适用原有许可条款，再分发前请核实使用权限。

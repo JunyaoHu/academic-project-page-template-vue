@@ -6,7 +6,7 @@
 
 Paperform turns a manuscript and its figures into a Vue research page with the help of your coding assistant. Start with a local preview, inspect the evidence, and keep the source.
 
-[**What’s new in v2**](#changelog) · [Start with AI](#start-with-ai) · [Build by hand](#build-by-hand) · [Component guide](skills/academic-project-page/references/components.md) · [Community sites](EXAMPLES.md)
+[**What’s new in v2**](#changelog) · [Start with AI](#start-with-ai) · [Build by hand](#build-by-hand) · [Component guide](skills/academic-project-page/references/components.md)
 
 [![Two paper designs. An editorial outfit viewer and a cinematic emotion explorer.](docs/gallery.png)](examples/)
 
@@ -115,6 +115,6 @@ Start with a paper PDF and figures. Your coding assistant can design the page ar
 
 ## Contribute and credit
 
-[Contribution guide](CONTRIBUTING.md) · [Source and license inventory](NOTICES.md) · [Release checks](docs/RELEASE.md)
+[Submit your site](EXAMPLES.md) · [Contribution guide](CONTRIBUTING.md) · [Source and license inventory](NOTICES.md) · [Release checks](docs/RELEASE.md)
 
 Inspired by [Nerfies](https://nerfies.github.io/). The original website carries a [CC BY-SA 4.0 notice](https://creativecommons.org/licenses/by-sa/4.0/). No separate software license is declared. Third-party figures, media, fonts and models retain their respective terms. Check reuse rights before redistribution.
