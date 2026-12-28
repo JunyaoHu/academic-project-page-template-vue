@@ -1,4 +1,5 @@
-# Editing this single-page paper template
-Use supplied evidence only. Keep author order, notation and credits. Edit src/project.js for author names and URLs, links, venue, affiliation and ordered groups. Keep group IDs aligned with src/App.vue navigation. Each item pairs a component filename stem with a button label. Remove unused items and empty groups. Set commentEnv only for an approved Twikoo service.
-Update index.html metadata, src/components/mds/abstract.mdx, md.mdx, sections/BibTeX.vue and relevant components under src/components/sections. Chart and table share results.js. Replace every demo asset and placeholder before release. Keep private drafts out of public.
-Run npm run build. Check every switch at desktop and 390px, local media, navigation and citation. Do not publish without approval.
+# Working on Paperform
+
+For paper creation, revision or review, read skills/academic-project-page/SKILL.md. Use paper.json for paper content. Never silently replace an existing paper with the gallery. Keep private sources and intermediate extraction files out of the repository.
+
+For template work, src/project.js configures the gallery. The manifest loader in skills/academic-project-page/scripts/check.mjs selects production widgets and media. Update both when changing the catalog. Keep author order, citations and credits intact. Check the selected page with npm run verify and inspect changed interactions in light and dark mode. Do not publish or push without explicit permission.

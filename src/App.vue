@@ -8,11 +8,8 @@ import Abstract from './components/sections/Abstract.vue'
 import BibTeX from './components/sections/BibTeX.vue'
 import { project as p } from './project'
 
-const modules = import.meta.glob('./components/sections/*.vue')
-const widgets = {}
-for (const [path, load] of Object.entries(modules)) {
-  widgets[path.split('/').pop().slice(0,-4)] = defineAsyncComponent(load)
-}
+import modules from 'virtual:paper-widgets'
+const widgets = Object.fromEntries(Object.entries(modules).map(([key,load])=>[key,defineAsyncComponent(load)]))
 const active = ref(Object.fromEntries(p.groups.map(g => [g.id,g.items[0][0]])))
 document.title = p.title
 const params = new URLSearchParams(location.search)
@@ -65,12 +62,12 @@ onMounted(()=>{
       </section>
     </div>
     <Teaser v-if="p.teaser"/>
-    <section id="abstract" class="panel prose"><Abstract/></section>
+    <section id="abstract" class="panel prose"><template v-if="p.abstract"><h2>Abstract</h2><p>{{p.abstract}}</p></template><Abstract v-else/></section>
     <section v-for="(group,index) in p.groups" :id="group.id" :key="group.id" class="panel">
       <button class="share" @click="share(group.id)">{{copied===group.id?'Copied ✓':'↗ Copy link'}}</button>
       <small>FIG. {{String(index+1).padStart(2,'0')}}</small>
       <h2>{{group.title}}</h2>
-      <div class="switches" :aria-label="group.title" role="group">
+      <div v-if="group.items.length>1" class="switches" :aria-label="group.title" role="group">
         <button v-for="[key,label] in group.items" :key="key"
           :aria-pressed="active[group.id]===key" @click="select(group.id,key)">{{label}}</button>
       </div>
@@ -78,8 +75,12 @@ onMounted(()=>{
         <KeepAlive><component :is="widgets[active[group.id]]"/></KeepAlive>
       </div>
     </section>
-    <section id="citation" class="panel prose">
-      <h2>BibTeX</h2><BibTeX/>
+    <section v-for="(section,i) in p.sections" :id="'part-'+i" :key="i" class="panel prose">
+      <h2>{{section.title}}</h2><p>{{section.text}}</p>
+      <img v-if="section.image" :src="section.image" :alt="section.alt" style="max-width:100%" loading="lazy">
+    </section>
+    <section v-if="!p.abstract || p.bibtex" id="citation" class="panel prose">
+      <h2>BibTeX</h2><BibTeX :entry="p.bibtex"/>
     </section>
     <section v-if="p.commentEnv" class="panel"><h2>Discussion</h2><component :is="widgets.Comment"/></section>
   </main>

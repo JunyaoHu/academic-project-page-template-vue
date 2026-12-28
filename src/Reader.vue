@@ -1,7 +1,7 @@
 <script setup>
 import {ref,onMounted} from 'vue'
 import {project} from './project'
-const links=[['abstract','Abstract'],...project.groups.map(g=>[g.id,({visuals:'Visuals',media:'Media',spatial:'3D',results:'Results'})[g.id]||g.title]),['citation','Cite']]
+const links=[['abstract','Abstract'],...project.groups.map(g=>[g.id,({visuals:'Visuals',media:'Media',spatial:'3D',results:'Results'})[g.id]||g.title]),...(project.sections||[]).map((s,i)=>['part-'+i,s.title]),...(!project.abstract||project.bibtex?[['citation','Cite']]:[])]
 const current=ref('')
 const percent=ref(0)
 const scheme=matchMedia('(prefers-color-scheme: dark)')
@@ -13,7 +13,7 @@ paint()
 function track(){
   const max=document.documentElement.scrollHeight-innerHeight
   percent.value=100*scrollY/Math.max(max,1)
-  const id=scrollY>=max-2?'citation':links.filter(([id])=>document.getElementById(id)?.getBoundingClientRect().top<140).at(-1)?.[0]
+  const id=scrollY>=max-2?links.at(-1)[0]:links.filter(([id])=>document.getElementById(id)?.getBoundingClientRect().top<140).at(-1)?.[0]
   if(current.value!==id){
     current.value=id
     const link=document.querySelector('nav a[href="#'+id+'"]')

@@ -28,6 +28,6 @@ function inspect(e){
         <div class="crop"><img :src="m.src||data.src" :alt="'Detail '+(i+1)" :style="{filter:m.filter,transform:'scale('+zoom+')',transformOrigin:x+'% '+y+'%'}"></div>
       </figure>
     </div>
-    <p class="hint">Move or tap to inspect the same region. Select a detail to enlarge it. Demo uses color filters.</p>
+    <p class="hint">Move or tap to inspect the same region. Select a detail to enlarge it. <span v-if="!project.abstract">Demo uses color filters.</span></p>
   </div>
 </template>

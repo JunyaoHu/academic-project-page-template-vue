@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
-const lines = [
+const props=defineProps({entry:String})
+const lines = props.entry?.trim().split(/\r?\n/) || [
   '@article{junyaohu2023template,',
   '  title   = {Academic Project Page Template Vue},',
   '  author  = {Hu, Junyao},',

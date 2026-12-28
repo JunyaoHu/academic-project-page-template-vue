@@ -1,0 +1,6 @@
+{
+  "title":"A & B — Layout study",
+  "authors":[{"name":"Example Author B"},{"name":"Example Author A"}],
+  "abstract":"Synthetic fixture for local layout checks. No empirical claims.",
+  "sections":[{"title":"Scope","text":"The fixture tests Unicode, author order and optional fields."}]
+}

@@ -1,6 +1,8 @@
 import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig } from 'vite'
+import { readFileSync } from 'node:fs'
+import { loadPage } from './skills/academic-project-page/scripts/check.mjs'
 import vue from '@vitejs/plugin-vue'
 
 import mdx from '@mdx-js/rollup'
@@ -16,8 +18,51 @@ function pagesBase() {
 }
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({mode}) => {
+  const {page,files}=loadPage(undefined,mode==='demo')
+  const escape = str => str.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+  const title=escape(page.title)
+  const desc=(page.abstract||page.affiliation).slice(0,200)
+  const meta=[
+    {name:'description',content:desc},
+    {property:'og:title',content:page.title},
+    {property:'og:description',content:desc},
+    {property:'og:type',content:'website'},
+  ]
+  if(page.canonical){
+    meta.push({property:'og:url',content:page.canonical})
+    if(page.teaser && page.teaser.type!=='video')meta.push({property:'og:image',content:new URL(page.teaser.src,page.canonical).href})
+  }
+  return {
+  build:{copyPublicDir:false},
+
   plugins: [
+    {
+      name:'paper-manifest',
+      resolveId(id){
+        if(id==='virtual:paper-widgets')return '\0'+id
+      },
+      load(id){
+        if(id!=='\0virtual:paper-widgets')return
+        const keys=new Set(page.groups.flatMap(group=>group.items.map(([key])=>key)))
+        if(page.commentEnv)keys.add('Comment')
+        const entries=[...keys].map(key=>{
+          if(!/^[A-Za-z0-9_]+$/.test(key))throw new Error('Invalid component name')
+          return key+':()=>import("/src/components/sections/'+key+'.vue")'
+        })
+        return 'export default {'+entries.join(',')+'}'
+      },
+      transform(code,id){
+        if(page.abstract && id.replaceAll('\\','/').endsWith('/src/project.js'))return 'export const project = '+JSON.stringify(page)
+      },
+      transformIndexHtml(html){
+        return {html:html.replace(/<title>.*?<\/title>/,()=>'<title>'+title+'</title>'),
+          tags:meta.map(attrs=>({tag:'meta',attrs,injectTo:'head'}))}
+      },
+      generateBundle(){
+        for(const fileName of files)this.emitFile({type:'asset',fileName,source:readFileSync('public/'+fileName)})
+      }
+    },
     vue(),
     mdx({
       jsxImportSource: 'vue',
@@ -37,4 +82,5 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   },
+  }
 })

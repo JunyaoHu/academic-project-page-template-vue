@@ -2,7 +2,8 @@
 import { onBeforeUnmount, ref } from 'vue'
 
 const props = defineProps({ src: { type: String, default: '3dgs/cotton-mirror.splat' } })
-const url = new URL(props.src, new URL(import.meta.env.BASE_URL, document.baseURI)).href
+import { project } from '../../project'
+const url = new URL(project.scene || props.src, new URL(import.meta.env.BASE_URL, document.baseURI)).href
 const host = ref<HTMLElement>()
 const state = ref('idle')
 let viewer: any
@@ -92,7 +93,7 @@ async function load() {
                   <a :href="url" target="_blank" rel="noopener">model file</a>
                   and WebGL support.
                 </p>
-                <strong v-if="state === 'idle'">Cotton mirror</strong>
+                <strong v-if="state === 'idle'">{{project.scene ? project.title : 'Cotton mirror'}}</strong>
                 <el-button type="primary" round :disabled="state === 'loading'" @click="load">
                   {{ state === 'loading' ? 'Loading…' : state === 'error' ? 'Retry' : 'Explore in 3D' }}
                 </el-button>

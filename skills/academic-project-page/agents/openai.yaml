@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Project Page"
+  short_description: "Build and verify a paper website from source evidence"
+  default_prompt: "Use $academic-project-page to turn my supplied paper and approved figures into a locally verified research page."

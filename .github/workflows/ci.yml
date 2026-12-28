@@ -1,28 +1,48 @@
-# 以下以一个构建vue项目的yml文件为例子
-name: CI
-
-# 给予工作流写权限，因为需要向gh-pages分支提交代码
-permissions:
-  contents: write
-
+name: Verify and deploy
 on:
-    push:
-        branches:
-            - main # 这里只配置了main分支，所以只有推送main分支才会触发以下任务
+  push:
+    branches: [main, v2]
+  pull_request:
+permissions:
+  contents: read
 jobs:
-    build-and-deploy:
-        runs-on: ubuntu-latest
-        steps:
-            - uses: actions/checkout@v4
-            - name: Use Node.js
-              uses: actions/setup-node@v4
-              with:
-                  node-version: "22.x"
-            - run: node -v
-            - run: npm ci
-            - run: npm run build
-            - name: Deploy # 部署
-              uses: JamesIves/github-pages-deploy-action@v4.3.3
-              with:
-                  branch: gh-pages # 部署后提交到那个分支
-                  folder: dist # 这里填打包好的目录名称
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Test minimal paper
+        env:
+          PAPER_FILE: skills/academic-project-page/references/example.json
+        run: npm run verify
+      - name: Test selected site
+        run: npm run verify
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: site
+          path: dist
+          retention-days: 1
+  deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: dist

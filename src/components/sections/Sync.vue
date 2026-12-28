@@ -78,6 +78,6 @@ onBeforeUnmount(pause)
         <button @click="start=0;end=duration">Reset</button>
       </div>
     </fieldset>
-    <p class="hint">Synchronized playback · {{project.fps}} fps · Same clip with two color treatments</p>
+    <p class="hint">Synchronized playback · {{project.fps}} fps<span v-if="!project.abstract"> · Same clip with two color treatments</span></p>
   </div>
 </template>

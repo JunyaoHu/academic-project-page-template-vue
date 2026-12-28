@@ -27,3 +27,7 @@ coverage
 *.sln
 *.sw?
 yarn.lock
+
+/test-results/
+/playwright-report/
+/dist-demo/
