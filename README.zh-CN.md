@@ -6,21 +6,21 @@
 
 把论文和配图交给 AI 编程助手，让它围绕研究问题设计一个 Vue 网站。你可以先在本地预览，逐项核对页面内容与论文原文，再决定是否发布。网站源码保留在你的项目里。
 
-[**v2 重大更新**](#更新日志) · [用 AI 建站](#用-ai-建站) · [手动搭建](#手动搭建) · [组件指南](skills/academic-project-page/references/components.md)
-
-[官方案例](#官方案例) · [社区作品](#社区作品)
+[**在线演示 ↗**](https://junyaohu.github.io/academic-project-page-template-vue/v2/) · [用 AI 建站](#用-ai-建站) · [手动搭建](#手动搭建) · [社区作品](#社区作品) · [更新日志](#更新日志)
 
 ## 官方案例
 
-[![两种论文展示方式。左侧是可逐件查看的穿搭对比，右侧是电影风格的情绪探索。](docs/gallery.png)](examples/)
+[![两种论文展示方式。左侧是可逐件查看的穿搭对比，右侧是电影风格的情绪探索。](docs/gallery.png)](https://junyaohu.github.io/academic-project-page-template-vue/v2/#examples)
 
-| [Garments2Look ↗](examples/garments2look/) | [Emotion-Director ↗](examples/emotion-director/) |
-| --- | --- |
-| **CVPR 2026 · 整套穿搭虚拟试衣** | **IEEE TAFFC 2026 · 情绪图像生成** |
-| 从五套参考穿搭中选一套，对照三种方法的结果与真实照片。移动放大镜，看看外套的开合是否一致，包带有没有消失。 | 保持画面主体不变，切换想表达的情绪。浏览论文中的八个示例，阅读改写后的提示词，再对比三组不同艺术风格的处理效果。 |
-| [查看完整页面截图](docs/garments2look.jpg) · [论文原文](https://arxiv.org/abs/2603.14153) | [查看完整页面截图](docs/emotion-director.jpg) · [期刊记录](https://doi.org/10.1109/TAFFC.2026.3734474) |
+**[Garments2Look ↗](https://junyaohu.github.io/academic-project-page-template-vue/v2/examples/garments2look/)** · CVPR 2026 · 整套穿搭虚拟试衣
 
-点击案例标题，在 GitHub 上会进入源码目录，在本地 README 预览中会打开交互页面。两个案例都是独立的模板演示，使用已有论文配图，浏览器不会实时生成图像。
+选一套穿搭，移动放大镜，对照三种方法和真实照片中的外套开合与包带细节。[论文](https://arxiv.org/abs/2603.14153) · [完整截图](docs/garments2look.jpg)
+
+**[Emotion-Director ↗](https://junyaohu.github.io/academic-project-page-template-vue/v2/examples/emotion-director/)** · IEEE TAFFC 2026 · 情绪图像生成
+
+保持主体不变，切换情绪，对照八个示例和改写后的提示词，再比较三组艺术风格。[期刊记录](https://doi.org/10.1109/TAFFC.2026.3734474) · [完整截图](docs/emotion-director.jpg)
+
+两个演示使用已有论文配图，不会实时生成图像。[案例源码](examples/README.md) · [组件指南](skills/academic-project-page/references/components.md)
 
 ## 社区作品
 
@@ -115,7 +115,7 @@ npm run preview
 
 ## 更新日志
 
-### 2026-12-29 · Paperform v2 重大更新（本地预览，尚未发布）
+### 2026-12-29 · Paperform v2 重大更新（在线预览）
 
 [阅读 v2.0 更新说明](RELEASE-NOTES.zh-CN.md)
 

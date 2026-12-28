@@ -6,25 +6,25 @@
 
 Paperform turns a manuscript and its figures into a Vue research page with the help of your coding assistant. Start with a local preview, inspect the evidence, and keep the source.
 
-[**What’s new in v2**](#changelog) · [Start with AI](#start-with-ai) · [Build by hand](#build-by-hand) · [Component guide](skills/academic-project-page/references/components.md)
-
-[Official Examples](#official-examples) · [Built with Paperform](#built-with-paperform)
+[**Live demo ↗**](https://junyaohu.github.io/academic-project-page-template-vue/v2/) · [Start with AI](#start-with-ai) · [Build by hand](#build-by-hand) · [Community](#built-with-paperform) · [Changelog](#changelog)
 
 ## Official Examples
 
-[![Two paper designs. An editorial outfit viewer and a cinematic emotion explorer.](docs/gallery.png)](examples/)
+[![Two paper designs. An editorial outfit viewer and a cinematic emotion explorer.](docs/gallery.png)](https://junyaohu.github.io/academic-project-page-template-vue/v2/#examples)
 
-| [Garments2Look ↗](examples/garments2look/) | [Emotion-Director ↗](examples/emotion-director/) |
-| --- | --- |
-| **CVPR 2026 · Outfit-level virtual try-on** | **IEEE TAFFC 2026 · Affective image generation** |
-| Start with five reference outfits. Follow the same look through three methods and ground truth. Move the magnifier to inspect where a coat opens or a bag strap disappears. | Keep the subject fixed and change the intended emotion. Compare eight manuscript examples, read their rewritten prompts and examine three pairs of artistic treatments. |
-| [View the full layout](docs/garments2look.jpg) · [Source paper](https://arxiv.org/abs/2603.14153) | [View the full layout](docs/emotion-director.jpg) · [Journal record](https://doi.org/10.1109/TAFFC.2026.3734474) |
+**[Garments2Look ↗](https://junyaohu.github.io/academic-project-page-template-vue/v2/examples/garments2look/)** · CVPR 2026 · Outfit-level virtual try-on
 
-The case links open source folders on GitHub and interactive pages in the local README. Both studies use supplied figures. They are independent template demonstrations. No images are generated in the browser.
+Pick an outfit and move the magnifier to compare coat openings and bag straps across three methods and a reference photograph. [Paper](https://arxiv.org/abs/2603.14153) · [Full layout](docs/garments2look.jpg)
+
+**[Emotion-Director ↗](https://junyaohu.github.io/academic-project-page-template-vue/v2/examples/emotion-director/)** · IEEE TAFFC 2026 · Affective image generation
+
+Keep the subject fixed and switch emotions. Explore eight examples alongside their rewritten prompts, then compare three pairs of artistic treatments. [Journal record](https://doi.org/10.1109/TAFFC.2026.3734474) · [Full layout](docs/emotion-director.jpg)
+
+Both demos use existing paper figures. No images are generated in the browser. [Example source](examples/README.md) · [Component guide](skills/academic-project-page/references/components.md)
 
 ## Built with Paperform
 
-These projects retain the template structure. SePer uses an earlier version.
+SePer retains the component structure of an earlier version.
 
 <table>
 <tr>
@@ -35,7 +35,7 @@ These projects retain the template structure. SePer uses an earlier version.
 
 > **Built a page with v2?** [Submit your site](EXAMPLES.md) and tell us which interaction readers should try first.
 
-## Run the official examples
+## Run the examples locally
 
 Use Node 22.12+ and npm. From the repository root run
 
@@ -115,7 +115,7 @@ The workflow checks pull requests and pushes. A successful push build on main pu
 
 ## Changelog
 
-### 2026-12-29 · Paperform v2 major update (local preview, unreleased)
+### 2026-12-29 · Paperform v2 major update (public preview)
 
 [Read the v2.0 release notes](RELEASE-NOTES.md)
 

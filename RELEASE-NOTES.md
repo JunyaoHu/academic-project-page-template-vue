@@ -4,7 +4,7 @@
 
 **English** · [简体中文](RELEASE-NOTES.zh-CN.md) · [Back to README](README.md)
 
-2026-12-29 · Local preview draft · Unreleased
+2026-12-29 · Public preview · Release notes draft
 
 Updating a project page used to mean editing several Vue components. In v2, give your coding assistant a PDF and figures you can share. It can identify the result that matters most and design the page around it. For direct control over content and order, edit `paper.json`.
 
@@ -32,4 +32,4 @@ These independent demonstrations use existing figures. Switching samples require
 
 ## Before publication
 
-Some 3D and chart modules remain large. Review the original design notice, software terms and paper figure permissions separately. Redistribution of examples, screenshots and default media still needs confirmation. See the [source and license inventory](NOTICES.md). No tag or deployment accompanies this draft.
+Some 3D and chart modules remain large. Review the original design notice, software terms and paper figure permissions separately. Redistribution of examples, screenshots and default media still needs confirmation. See the [source and license inventory](NOTICES.md). The preview is deployed separately without a release tag.
