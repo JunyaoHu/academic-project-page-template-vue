@@ -7,6 +7,18 @@ export const project = {
     { label: 'Source code ↗', url: 'https://github.com/JunyaoHu/academic-project-page-template-vue' },
     { label: 'BibTeX', url: '#citation' }
   ],
+  homeLinks: [
+  {
+    "label": "Junyao Hu",
+    "role": "Maintainer",
+    "url": "https://junyaohu.github.io/"
+  },
+  {
+    "label": "More research",
+    "role": "Publications",
+    "url": "https://junyaohu.github.io/publication/"
+  }
+],
   commentEnv: '',
   teaser: { type:'compare', before:'./image_inner/line.jpg', src:'./image_inner/real.jpg', caption:'From sketch to photograph · Drag the divider to compare' },
   samples: [1,2,3,4,5,6].map(n => ({

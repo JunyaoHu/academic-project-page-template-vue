@@ -1,4 +1,5 @@
 <script setup>
+import Institutions from './Institutions.vue'
 import { defineAsyncComponent, ref, onMounted } from 'vue'
 import Reader from './Reader.vue'
 import Teaser from './Teaser.vue'
@@ -53,9 +54,9 @@ onMounted(()=>{
         <small>{{p.venue}}</small>
         <h1>{{p.title}}</h1>
         <div class="authors">
-          <a v-for="author in p.authors" :key="author.name" :href="author.url">{{author.name}}</a>
+          <a v-for="author in p.authors" :key="author.name" :href="author.url" target="_blank" rel="noopener noreferrer">{{author.name}}</a>
         </div>
-        <p>{{p.affiliation}}</p>
+        <Institutions/>
         <div class="actions">
           <a v-for="link in p.links" :key="link.label" :href="link.url">{{link.label}}</a>
         </div>

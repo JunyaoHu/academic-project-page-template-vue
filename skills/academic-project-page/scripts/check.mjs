@@ -41,12 +41,23 @@ export function loadPage(path = process.env.PAPER_FILE || 'paper.json', forceDem
     return {page:demo,files}
   }
   const p=JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''))
-  keys(p,'title authors venue affiliation links abstract teaser samples clips fps scene sections bibtex canonical')
+  keys(p,'title authors venue affiliation links abstract teaser samples clips fps scene sections bibtex canonical homeLinks institutions authorNote')
   text(p.title,'title');text(p.abstract,'abstract')
   if(!Array.isArray(p.authors)||!p.authors.length)fail('Authors required')
   for(const a of p.authors){ keys(a,'name url');text(a.name,'author');if(a.url)link(a.url) }
   for(const k of ['venue','affiliation','bibtex'])if(k in p)text(p[k],k)
   if(p.canonical)link(p.canonical)
+  if(p.authorNote)text(p.authorNote,'author note')
+  for(const key of ['homeLinks','institutions']){
+    if(key in p && !Array.isArray(p[key]))fail('Expected '+key+' array')
+    for(const entry of p[key]||[]){
+      keys(entry,key==='homeLinks'?'label role url logo':'label url')
+      text(entry.label,key+' label')
+      if(key==='homeLinks'||entry.url)link(entry.url)
+      if(entry.role)text(entry.role,'role')
+      if(entry.logo)asset(entry.logo)
+    }
+  }
   p.links??=[]
   for(const a of p.links){keys(a,'label url');text(a.label,'link label');link(a.url)}
   if(p.bibtex){

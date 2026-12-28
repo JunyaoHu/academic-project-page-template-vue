@@ -1,4 +1,5 @@
 <script setup>
+import HomeLinks from './HomeLinks.vue'
 import {ref,onMounted} from 'vue'
 import {project} from './project'
 const links=[['abstract','Abstract'],...project.groups.map(g=>[g.id,({visuals:'Visuals',media:'Media',spatial:'3D',results:'Results'})[g.id]||g.title]),...(project.sections||[]).map((s,i)=>['part-'+i,s.title]),...(!project.abstract||project.bibtex?[['citation','Cite']]:[])]
@@ -53,6 +54,7 @@ onMounted(()=>{
   <header>
     <nav>
       <a class="brand" href="#top" aria-label="Top"><svg width="31" viewBox="0 0 36 36" fill="#3068ff"><path d="M1 11 18 2l17 9-17 9zM1 18l5-2.6 12 6.3 12-6.3 5 2.6-17 9zM1 25l5-2.6 12 6.3 12-6.3 5 2.6-17 9z"/></svg><span>Paperform</span></a>
+      <HomeLinks/>
       <div class="toc"><a v-for="[id,label] in links" :key="id" :href="'#'+id" :aria-current="current===id?'location':null">{{label}}</a></div>
       <button class="theme" aria-label="Toggle dark mode" :aria-pressed="dark" @click="toggle">{{dark?'☀':'☾'}}</button>
     </nav>

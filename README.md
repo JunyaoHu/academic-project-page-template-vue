@@ -39,6 +39,10 @@ Create paper.json at the repository root. This minimal example is synthetic.
 
 Restart the dev server. Add only approved assets to public/paper and refer to them as paper/figure.jpg. Follow the [manifest contract](skills/academic-project-page/references/content.md) for a teaser, richer sections, method comparisons, video, splats, citation and social preview metadata. Leave out unavailable fields. Without a manifest the gallery is shown. Set PAPER_FILE for an alternate manifest.
 
+## Author and lab navigation
+
+The wordmark returns to the top. Add an optional homeLinks array to paper.json for a Home dropdown. Each entry has label and url plus optional role and logo. Add url to individual authors and use institutions for linked affiliations. Omit unknown URLs. Follow the [link protocol](skills/academic-project-page/references/links.md) before adding identifying information.
+
 ## Verify and preview
 
 ~~~sh

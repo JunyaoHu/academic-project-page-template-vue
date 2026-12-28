@@ -7,6 +7,9 @@ Place UTF-8 JSON in paper.json at the repository root. Start from [the synthetic
 | title, abstract | Required nonempty strings from the manuscript. Keep constraints and qualifiers. |
 | authors | Required ordered list of objects with name and optional absolute HTTP(S) url. Preserve superscripts in names if supplied. |
 | venue, affiliation | Optional plain text. Use affiliation for the supplied institution key, never guess. |
+| homeLinks | Optional Home dropdown entries with label, absolute url, optional role and optional local logo. See [link verification](links.md). |
+| institutions | Ordered label and optional url pairs, including the manuscript markers. Replaces the plain affiliation line when present. |
+| authorNote | Optional note below structured institutions for verified author footnotes. |
 | links | List of label and absolute HTTP(S) url objects, e.g. Paper, Code, Data. Verify targets. |
 | canonical | Full final page URL including trailing slash. Used for social image resolution. |
 | teaser | type is image, compare or video. Provide src and caption. For compare also provide before. |

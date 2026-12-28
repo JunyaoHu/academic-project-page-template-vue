@@ -20,6 +20,10 @@ Read supplied source material locally. For PDFs inspect the rendered first page,
 
 Keep a private working list of claims, paper locations and asset filenames outside public and dist. Distinguish draft, accepted and camera-ready versions. Preserve title punctuation, names, author order and qualifiers. Omit unknown optional fields. Ask only about unresolved required fields or real conflicts. Do not infer acceptance, rankings, contributions, licenses or scores. Keep anonymous submissions anonymous, including links and filenames.
 
+## Author and lab navigation
+
+For a public page, verify author identities, affiliations and the lab before composing the header. Follow [the link protocol](references/links.md). Keep the project wordmark linked to the top. Configure Home separately with verified author, lab and publications destinations. Never reuse demo identities. Suppress identifying navigation for anonymous work.
+
 ## Art direction from evidence
 
 For new sites and requested redesigns, own the visual decisions unless the user specifies a style. Use [references/design.md](references/design.md) to translate the principal evidence into a first screen, reading sequence and interaction. A working manifest is the first pass. Continue through rendered critique and revision. Respect an explicit request for the stock layout or a content-only update.

@@ -56,3 +56,29 @@ test('teaser follows the handle and respects motion preferences',async({page})=>
   await page.emulateMedia({reducedMotion:'reduce'})
   await expect(handle).toHaveCSS('transition-duration','0s')
 })
+test('Home destinations and keyboard dismissal',async({page})=>{
+  await page.goto('./')
+  const trigger=page.locator('.home-button')
+  await expect(page.locator('.brand')).toHaveAttribute('href','#top')
+  for(const [i,a] of p.authors.entries()){
+    if(a.url)await expect(page.locator('.authors a').nth(i)).toHaveAttribute('href',a.url)
+  }
+  const institutions=(p.institutions||[]).filter(a=>a.url)
+  await expect(page.locator('.institute a')).toHaveCount(institutions.length)
+  for(const [i,a] of institutions.entries())await expect(page.locator('.institute a').nth(i)).toHaveAttribute('href',a.url)
+  if(!p.homeLinks?.length){await expect(trigger).toHaveCount(0);return}
+  await trigger.press('Enter')
+  const menu=page.locator('#home-list')
+  await expect(menu).toBeVisible()
+  await expect(menu.locator('a')).toHaveCount(p.homeLinks.length)
+  for(const [i,item] of p.homeLinks.entries()){
+    const a=menu.locator('a').nth(i)
+    await expect(a).toHaveAttribute('href',item.url)
+    await expect(a).toContainText(item.label)
+  }
+  await page.keyboard.press('Tab')
+  await expect(menu.locator('a').first()).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(menu).toBeHidden()
+  await expect(trigger).toBeFocused()
+})
