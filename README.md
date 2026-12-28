@@ -133,3 +133,11 @@ Parts of this project page were adopted from the [Nerfies](https://nerfies.githu
 
 ## Website License
 <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+
+### Interactive figures
+
+Use Node 22 and run npm run build followed by npm run preview for local testing. The video host must support HTTP byte ranges. Set clips to matched files with the same frame rate, duration and dimensions. Set fps to the source rate. The sync player is intended for visual inspection, not frame-accurate measurement.
+
+In src/project.js, set teaser.type to compare, image or video and supply src, caption and an optional before image. For samples, give each method its own src with registered images of equal dimensions. Remove demonstration filters and update the demo captions when using real results. For ablations, optionally provide ablationImages as eight paths in binary order (Contrast = 1, Color = 2, Exposure = 4). Rename these example stages in Ablation.vue to match the paper.
+
+Use Copy link to share a selected tab. The URL also stores sample, magnification, sequence frame and ablation switches. Playback time and pointer position remain local. The theme follows the OS until manually overridden.

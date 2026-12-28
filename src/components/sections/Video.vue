@@ -1,17 +1,21 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onDeactivated, onActivated } from 'vue'
 const sources = {
   Local: import.meta.env.BASE_URL + 'video/video.mp4',
   Bilibili: 'https://www.bilibili.com/blackboard/html5mobileplayer.html?bvid=BV1zw68YsEP9',
   YouTube: 'https://www.youtube.com/embed/wjZofJX0v4M'
 }
 const source = ref('Local')
+const local = ref()
+const visible = ref(true)
+onDeactivated(()=>{local.value?.pause(); visible.value=false})
+onActivated(()=>visible.value=true)
 </script>
 <template>
   <div class="player">
     <div class="screen">
-      <video v-if="source === 'Local'" controls muted playsinline preload="metadata" :src="sources.Local"/>
-      <iframe v-else :key="source" :title="source + ' video'" :src="sources[source]"
+      <video ref="local" v-if="source === 'Local'" controls muted playsinline preload="metadata" :src="sources.Local"/>
+      <iframe v-else-if="visible" :key="source" :title="source + ' video'" :src="sources[source]"
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen/>
     </div>
     <div class="toolbar">

@@ -1,6 +1,6 @@
 <script setup>
-import { ref } from 'vue'
-const frame = ref(0)
+import {figureNumber} from '../../figureNumber'
+const frame = figureNumber('frame',0,0,9)
 const root = import.meta.env.BASE_URL + 'image_slider/huaqiang/'
 </script>
 <template>

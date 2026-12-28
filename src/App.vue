@@ -1,5 +1,8 @@
 <script setup>
-import { defineAsyncComponent, ref } from 'vue'
+import { defineAsyncComponent, ref, onMounted } from 'vue'
+import Reader from './Reader.vue'
+import Teaser from './Teaser.vue'
+
 import Field from './Field.vue'
 import Abstract from './components/sections/Abstract.vue'
 import BibTeX from './components/sections/BibTeX.vue'
@@ -12,22 +15,40 @@ for (const [path, load] of Object.entries(modules)) {
 }
 const active = ref(Object.fromEntries(p.groups.map(g => [g.id,g.items[0][0]])))
 document.title = p.title
+const params = new URLSearchParams(location.search)
+for(const g of p.groups){
+  const key=params.get(g.id)
+  if(g.items.some(item=>item[0]===key)) active.value[g.id]=key
+}
+function select(id,key){
+  active.value[id]=key
+  const url=new URL(location.href)
+  url.searchParams.set(id,key)
+  url.hash=id
+  history.replaceState(null,'',url)
+}
+const copied=ref('')
+async function share(id){
+  select(id,active.value[id])
+  try {
+    await navigator.clipboard.writeText(location.href)
+    copied.value=id
+    setTimeout(()=>copied.value='',1800)
+  } catch { window.prompt('Copy this link',location.href) }
+}
+onMounted(()=>{
+  const dest=document.getElementById(location.hash.slice(1))
+  if(!dest)return
+  const observer=new ResizeObserver(()=>dest.scrollIntoView())
+  observer.observe(document.querySelector('main'))
+  const stop=()=>observer.disconnect()
+  for(const event of ['wheel','touchstart','keydown','pointerdown']) window.addEventListener(event,stop,{once:true})
+  setTimeout(stop,1600)
+})
 </script>
 
 <template>
-  <header>
-    <nav>
-      <a href="#top" class="brand" aria-label="Back to top">
-        <svg width="32" viewBox="0 0 36 36" fill="#205bf5"><path d="M1 11 18 2l17 9-17 9zM1 18l5-2.6 12 6.3 12-6.3 5 2.6-17 9zM1 25l5-2.6 12 6.3 12-6.3 5 2.6-17 9z"/></svg>
-        <span>Paperform</span>
-      </a>
-      <a href="#abstract">Abstract</a>
-      <a href="#visuals">Visuals</a>
-      <a href="#spatial">3D</a>
-      <a href="#results">Results</a>
-      <a href="#citation">Cite</a>
-    </nav>
-  </header>
+  <Reader/>
   <main>
     <div class="hero" id="top">
       <Field/>
@@ -43,16 +64,18 @@ document.title = p.title
         </div>
       </section>
     </div>
+    <Teaser v-if="p.teaser"/>
     <section id="abstract" class="panel prose"><Abstract/></section>
     <section v-for="(group,index) in p.groups" :id="group.id" :key="group.id" class="panel">
+      <button class="share" @click="share(group.id)">{{copied===group.id?'Copied ✓':'↗ Copy link'}}</button>
       <small>FIG. {{String(index+1).padStart(2,'0')}}</small>
       <h2>{{group.title}}</h2>
       <div class="switches" :aria-label="group.title" role="group">
         <button v-for="[key,label] in group.items" :key="key"
-          :aria-pressed="active[group.id]===key" @click="active[group.id]=key">{{label}}</button>
+          :aria-pressed="active[group.id]===key" @click="select(group.id,key)">{{label}}</button>
       </div>
       <div class="demo" :data-view="active[group.id]">
-        <component :is="widgets[active[group.id]]"/>
+        <KeepAlive><component :is="widgets[active[group.id]]"/></KeepAlive>
       </div>
     </section>
     <section id="citation" class="panel prose">

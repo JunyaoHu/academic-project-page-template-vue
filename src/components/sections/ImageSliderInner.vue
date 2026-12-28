@@ -20,6 +20,7 @@ const outputImagePath = './image_inner/real.jpg';
                     :left-image="inputImagePath" 
                     :right-image="outputImagePath"
                     :hover="false"
+                    left-image-alt="Sketch" right-image-alt="Photograph"
                 />
             </el-row>
         </el-col>
