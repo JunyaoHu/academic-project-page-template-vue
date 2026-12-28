@@ -1,13 +1,16 @@
 ### Sampling an image sequence
 
-The sequence viewer pairs each input with its corresponding output. For a sequence of $N$ frames, convert a normalized slider position $s$ into an integer frame index.
+The sequence viewer pairs each input with its corresponding output. For $N$ frames, a slider can report a position $s$ between 0 and 1. Round to the nearest frame to get the zero-based index. The sequence viewer above uses integer steps, so its slider value is already the index.
 
 $$
 i = \operatorname{round}\bigl(s\,(N-1)\bigr), \quad 0 \le s \le 1
 $$
 
 ```js
-const index = Math.round(position * (frames.length - 1))
+const frameCount = 10
+const position = 0.45
+const last = frameCount - 1
+const index = Math.round(position * last)
 ```
 
 > Both images use the same index. Moving the slider updates the pair together.
@@ -15,4 +18,5 @@ const index = Math.round(position * (frames.length - 1))
 | Position | Frame index | Display |
 | --- | --- | --- |
 | Start | 0 | 1 / 10 |
+| 45% | 4 | 5 / 10 |
 | End | 9 | 10 / 10 |

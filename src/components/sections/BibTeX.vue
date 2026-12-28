@@ -38,14 +38,3 @@ async function copy() {
     <pre id="bibtex"><code><template v-for="(line,i) in lines" :key="i"><span>{{line.split('{')[0]}}</span>{{line.slice(line.split('{')[0].length)}}{{i < lines.length-1 ? '\n' : ''}}</template></code></pre>
   </div>
 </template>
-<style scoped>
-.snippet { border-radius:18px; overflow:hidden; background:#101c33; color:#e3ecff; text-align:left }
-.bar,.bar button { display:flex; align-items:center; gap:8px }
-.bar { justify-content:space-between; padding:14px 22px; border-bottom:1px solid #ffffff22; color:#bacbeb; font:14px var(--mono) }
-.bar button { cursor:pointer; border:1px solid #ffffff26; color:white; background:#ffffff0c; border-radius:8px; padding:8px 12px }
-.bar button:hover { background:#ffffff20 }
-#bibtex { margin:0; padding:24px; white-space:pre-wrap; overflow-wrap:anywhere; font:clamp(13px,1.25vw,16px)/1.85 var(--mono) }
-code { font:inherit }
-code span { color:#87cbff }
-code span:first-child { color:#bdaaff }
-</style>

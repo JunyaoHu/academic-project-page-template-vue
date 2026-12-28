@@ -1,16 +1,7 @@
 <script setup>
-import page from '../mds/md.mdx';
+import Page from '../mds/md.mdx'
+import CodeBlock from '../CodeBlock.vue'
 </script>
-
 <template>
-  <div>
-    <el-divider />
-
-    <el-row justify="center">
-        <el-col :xs="24" :sm="20" :md="16" :lg="12" :xl="12">
-            <page />
-        </el-col>
-    </el-row>
-
-  </div>
+  <div><Page :components="{ pre: CodeBlock }"/></div>
 </template>

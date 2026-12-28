@@ -29,6 +29,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^4.2.3",
+    "rehype-highlight": "^7.0.2",
     "twikoo": "^1.6.40",
     "vite": "^4.4.6"
   }

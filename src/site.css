@@ -91,7 +91,6 @@ small,.caption { font:600 12px/1.6 var(--mono); letter-spacing:.08em; text-trans
 #method .katex-display { display:block; margin:0; padding:22px 6px; overflow-x:auto; overflow-y:hidden; text-align:center; background:var(--wash); border-radius:14px; color:var(--ink) }
 #method .katex-display>.katex { width:max-content; min-width:100%; padding:5px 0 }
 #method .caption { text-align:center; margin-bottom:0 }
-#method pre { background:#101c33; color:#cfe6ff; border-radius:12px; padding:16px; font:14px/1.7 var(--mono) }
 #method blockquote { margin:20px 0; padding-left:16px; border-left:3px solid var(--accent) }
 #method table { width:100%; display:table }
 #results .el-table { --el-table-header-bg-color:var(--wash); --el-table-header-text-color:var(--ink); --el-table-border-color:var(--line); border-radius:12px }
@@ -109,4 +108,23 @@ small,.caption { font:600 12px/1.6 var(--mono); letter-spacing:.08em; text-trans
   .choices {gap:4px}
   .demo {font-size:15px}
   .switches button {flex:auto}
+}
+
+.snippet { border-radius:18px; overflow:hidden; background:#101c33; color:#e3ecff; text-align:left }
+.snippet .bar,.snippet .bar button { display:flex; align-items:center; gap:8px }
+.snippet .bar { justify-content:space-between; padding:14px 22px; border-bottom:1px solid #ffffff22; color:#bacbeb; font:14px var(--mono) }
+.snippet .bar button { cursor:pointer; border:1px solid #ffffff26; color:white; background:#ffffff0c; border-radius:8px; padding:8px 12px }
+.snippet .bar button:hover { background:#ffffff20 }
+.snippet pre { margin:0; padding:24px; white-space:pre-wrap; overflow-wrap:anywhere; font:clamp(13px,1.25vw,16px)/1.85 var(--mono) }
+.snippet pre code { font:inherit }
+#bibtex code span { color:#87cbff }
+#bibtex code span:first-child { color:#bdaaff }
+#method .snippet { margin:20px 0 }
+.snippet .hljs-keyword,.snippet .hljs-built_in { color:#bdaaff }
+.snippet .hljs-number,.snippet .hljs-literal { color:#ffca87 }
+.snippet .hljs-title,.snippet .hljs-property,.snippet .hljs-attr { color:#87cbff }
+.snippet .hljs-string { color:#92e5be }
+.snippet .hljs-comment { color:#a1b3cf }
+@media(max-width:600px){
+  .snippet pre { padding:16px; font-size:13px }
 }

@@ -6,6 +6,7 @@ import vue from '@vitejs/plugin-vue'
 import mdx from '@mdx-js/rollup'
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import rehypeHighlight from 'rehype-highlight'
 import remarkGfm from 'remark-gfm';
 
 function pagesBase() {
@@ -26,6 +27,7 @@ export default defineConfig({
       ],
       rehypePlugins: [
         rehypeKatex,
+        rehypeHighlight,
       ],
     }),
   ],
