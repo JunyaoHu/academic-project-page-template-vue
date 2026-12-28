@@ -1,8 +1,8 @@
 # Submit a Paperform site · 推荐作品
 
-We feature a small selection of research pages built with Paperform v2. The [two design studies](examples/) are maintained by this project. Community selections will appear after review.
+We feature a small selection of research pages built with Paperform v2. The [two design studies](examples/) are maintained by this project. The README identifies earlier template users and independent redesigns separately.
 
-我们会精选使用 Paperform v2 的研究主页。[两个设计案例](examples/)由项目维护者制作。社区作品通过审核后再展示。
+我们会精选使用 Paperform v2 的研究主页。[两个设计案例](examples/)由项目维护者制作。README 分别标注旧版模板作品和深度重构项目。
 
 ## What to include · 如何推荐
 

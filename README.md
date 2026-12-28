@@ -8,9 +8,11 @@ Paperform turns a manuscript and its figures into a Vue research page with the h
 
 [**What’s new in v2**](#changelog) · [Start with AI](#start-with-ai) · [Build by hand](#build-by-hand) · [Component guide](skills/academic-project-page/references/components.md)
 
-[![Two paper designs. An editorial outfit viewer and a cinematic emotion explorer.](docs/gallery.png)](examples/)
+[Official Examples](#official-examples) · [Built with Paperform](#built-with-paperform) · [Evolved from Paperform](#evolved-from-paperform)
 
-## Two papers, two reading experiences
+## Official Examples
+
+[![Two paper designs. An editorial outfit viewer and a cinematic emotion explorer.](docs/gallery.png)](examples/)
 
 | [Garments2Look ↗](examples/garments2look/) | [Emotion-Director ↗](examples/emotion-director/) |
 | --- | --- |
@@ -20,7 +22,39 @@ Paperform turns a manuscript and its figures into a Vue research page with the h
 
 The case links open source folders on GitHub and interactive pages in the local README. Both studies use supplied figures. They are independent template demonstrations. No images are generated in the browser.
 
-### Run the showcase
+## Built with Paperform
+
+These projects retain the template structure. SePer uses an earlier version.
+
+<table>
+<tr>
+<td width="40%"><a href="https://sepermetric.github.io/"><img src="docs/community/seper.jpg" alt="SePer · Legacy template · Information retrieval"></a></td>
+<td><strong><a href="https://sepermetric.github.io/">SePer ↗</a></strong><br><sub>Legacy template · Information retrieval</sub><p>Did the retrieved document help? SePer introduces the metric with a color-coded example, then walks through the calculation.</p><a href="https://github.com/sepermetric/sepermetric.github.io/blob/main/src/App.vue">Explore the original components</a></td>
+</tr>
+</table>
+
+> **Built a page with v2?** [Submit your site](EXAMPLES.md) and tell us which interaction readers should try first.
+
+## Evolved from Paperform
+
+These teams started with an earlier template and redesigned their sites. Open a screenshot to visit the live page or follow the source links to trace the changes.
+
+<table>
+<tr>
+<td width="40%"><a href="https://auraluxmuse.github.io/"><img src="docs/community/auraluxmuse.jpg" alt="AuraLuxMuse · Stage lighting · Static site"></a></td>
+<td><strong><a href="https://auraluxmuse.github.io/">AuraLuxMuse ↗</a></strong><br><sub>Stage lighting · Static site</sub><p>A dark canvas puts the lights center stage. Side-by-side diagrams show how designers work from music and which steps the model takes on.</p><a href="https://github.com/AuraLuxMuse/auraluxmuse.github.io/blob/legacy-main/README.md">Read the archived Vue project notes</a></td>
+</tr>
+<tr>
+<td width="40%"><a href="https://koorye.github.io/PCD/"><img src="docs/community/pcd.jpg" alt="PCD · Robot control · Masked observations"></a></td>
+<td><strong><a href="https://koorye.github.io/PCD/">PCD ↗</a></strong><br><sub>Robot control · Masked observations</sub><p>What changes when the target object disappears? Four panels pair original and masked views before the reader compares the resulting actions.</p><a href="https://github.com/Koorye/PCD/commit/6c624c30">See the redesign commit</a></td>
+</tr>
+<tr>
+<td width="40%"><a href="https://koorye.github.io/Inspire/"><img src="docs/community/inspire.jpg" alt="InSpire · Robot control · Spatial reasoning"></a></td>
+<td><strong><a href="https://koorye.github.io/Inspire/">InSpire ↗</a></strong><br><sub>Robot control · Spatial reasoning</sub><p>InSpire uses the same layout as PCD but opens with a robot task. Follow a spatial instruction through the examples to see how the robot responds.</p><a href="https://github.com/Koorye/Inspire/commit/53c5c760">See the rebuild commit</a></td>
+</tr>
+</table>
+
+## Run the official examples
 
 Use Node 22.12+ and npm. From the repository root run
 

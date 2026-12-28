@@ -36,3 +36,7 @@ The original repository credits [Nerfies](https://nerfies.github.io/) and declar
 ## Dependencies
 
 Direct runtime package manifests identify Apache ECharts as Apache-2.0 and the other direct runtime packages as MIT. These declarations cover packages, not the sample media. The [generated package inventory](docs/PACKAGES.md) lists installed licenses and missing declarations for follow-up. Retain upstream licenses and notices, including embedded fonts and transitive dependencies, when distributing. A package inventory alone is not a grant of rights.
+
+## Community previews
+
+The four local review screenshots in docs/community show [SePer](https://sepermetric.github.io/), [AuraLuxMuse](https://auraluxmuse.github.io/), [PCD](https://koorye.github.io/PCD/) and [InSpire](https://koorye.github.io/Inspire/). Confirm screenshot reuse before distribution.
