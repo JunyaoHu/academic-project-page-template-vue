@@ -51,7 +51,7 @@ document.title = p.title
         <button v-for="[key,label] in group.items" :key="key"
           :aria-pressed="active[group.id]===key" @click="active[group.id]=key">{{label}}</button>
       </div>
-      <div class="demo">
+      <div class="demo" :data-view="active[group.id]">
         <component :is="widgets[active[group.id]]"/>
       </div>
     </section>

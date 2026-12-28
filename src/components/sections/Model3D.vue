@@ -13,11 +13,7 @@ import { vue3dLoader } from "vue-3d-loader";
 
     <el-row justify="center">
       <el-col :xs="24" :sm="20" :md="16" :lg="12" :xl="12">
-        <p>
-        Thanks to
-        <a href="https://github.com/king2088/vue-3d-loader" target="_blank">vue-3d-loader</a>,
-        we can visualize these 3D models here. It supports dae, fbx, gltf(glb), obj, ply, stl models.
-        </p>
+        <div class="caption">Drag to orbit · Scroll to zoom</div>
         <el-row justify="space-evenly">
           <el-col :xs="16" :sm="10" >
             <div class="threed-container">
@@ -55,8 +51,9 @@ import { vue3dLoader } from "vue-3d-loader";
   </div>
 </template>
 
-<style>
-.viewer-canvas {
+<style scoped>
+:deep(.viewer-canvas) {
+  border-radius: 12px;
   width: 100% !important;
   height: auto !important;
   aspect-ratio: 1 / 1 !important;

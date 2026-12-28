@@ -37,7 +37,7 @@ export default {
     <el-col :span="24">
       <!-- 设置轮播图：循环播放、首张图序号、响应式、导航和分页、自动播放 -->
       <swiper
-        :loop="true"
+        :loop="true" :spaceBetween="12"
         :slidesPerView="1"
         :breakpoints="{
           600: {
@@ -63,7 +63,7 @@ export default {
         }"
         >
         <swiper-slide v-for="path in image_paths">
-          <el-image :src="path"/>
+          <el-image :src="path" :alt="path" style="display:block;border-radius:12px"/>
         </swiper-slide>
       </swiper>
     </el-col>

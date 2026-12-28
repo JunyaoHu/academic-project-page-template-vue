@@ -83,11 +83,6 @@ async function load() {
   
       <el-row justify="center">
         <el-col :xs="24" :sm="20" :md="16" :lg="12" :xl="12">
-          <p>
-          Thanks to
-          <a href="https://github.com/mkkellogg/GaussianSplats3D" target="_blank">GaussianSplats3D</a>,
-          we can visualize 3DGS models here.
-          </p>
           <el-col :xs="24" :sm="24" style="margin: 0px auto;">
             <div class="scene">
               <div ref="host" class="viewport"></div>
@@ -97,6 +92,7 @@ async function load() {
                   <a :href="url" target="_blank" rel="noopener">model file</a>
                   and WebGL support.
                 </p>
+                <strong v-if="state === 'idle'">Cotton mirror</strong>
                 <el-button type="primary" round :disabled="state === 'loading'" @click="load">
                   {{ state === 'loading' ? 'Loading…' : state === 'error' ? 'Retry' : 'Explore in 3D' }}
                 </el-button>
@@ -117,16 +113,18 @@ async function load() {
   min-height: 220px;
   overflow: hidden;
   border-radius: 16px;
-  background: radial-gradient(ellipse at top, #234269, #101827);
+  background: radial-gradient(#ffffff25 1px,transparent 1.5px) 0 0/18px 18px, radial-gradient(ellipse at top, #234269, #101827);
 }
 .viewport, .overlay { position: absolute; inset: 0; }
 .overlay {
   display: grid;
   place-items: center;
   align-content: center;
+  gap: 18px;
   padding: 1rem;
   text-align: center;
   color: white;
 }
+.scene .overlay p { color: white; }
 .overlay a { color: #a5dcff; }
 </style>

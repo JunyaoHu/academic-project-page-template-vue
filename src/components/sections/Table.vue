@@ -1,66 +1,16 @@
-<script lang="ts" setup>
-
-// 表格数据
+<script setup>
 import { tableData } from './results'
-</script>
-
-<template>
-    <div>
-        <el-divider />
-
-        <el-row justify="center">
-            <h1 class="section-title">More Results</h1>
-        </el-row>
-        
-        <!-- 数据表格 -->
-        <el-row justify="center">
-            <el-col :xs="24" :sm="20" :md="16" :lg="12" :xl="12">
-
-                <!-- 卡片 -->
-                <el-card class="card">
-
-                    <!-- 默认tab -->
-                    <el-tabs class="demo-tabs" model-value="Method A">
-
-                    <!-- 第一个tab -->
-                    <el-tab-pane label="Method A" name="Method A">
-
-                        <!-- 表格数据 -->
-                        <el-table 
-                            :data="tableData"
-                            :default-sort="{ prop: 'value_b', order: 'descending' }"
-                            scrollbar-always-on
-                        >
-                            <el-table-column prop="model" label="Model" width="100" sortable/>
-                            <el-table-column prop="params" label="#Params" min-width="120" sortable/>
-                            <el-table-column prop="value_a" label="Value A" min-width="120" sortable/>
-                            <el-table-column prop="value_b" label="Value B" min-width="120" sortable/>
-                        </el-table>
-                    </el-tab-pane>
-
-                    <el-tab-pane label="Method B" name="Method B">
-                        Method B
-                    </el-tab-pane>
-
-                    <el-tab-pane label="Method C" name="Method C">
-                        Method C
-                    </el-tab-pane>
-
-                    <el-tab-pane label="Method D" name="Method D">
-                        Method D
-                    </el-tab-pane>
-                    </el-tabs>
-
-                </el-card>
-            </el-col>
-        </el-row>
-
-    </div>
-</template>
-
-<style scoped>
-.card {
-    margin-top: 20px;
+const columns = {model:'Model',params:'Params',value_a:'Value A',value_b:'Value B'}
+function sortValue(row, key) {
+  return key === 'model' ? row[key] : parseFloat(row[key])
 }
-</style>
-  
+</script>
+<template>
+  <div>
+    <el-table :data="tableData" stripe>
+      <el-table-column v-for="(label,key) in columns" :key="key" :label="label" :prop="key"
+        :sort-by="row => sortValue(row,key)" sortable min-width="110" />
+    </el-table>
+    <div class="caption">Illustrative data · Select a column to sort</div>
+  </div>
+</template>

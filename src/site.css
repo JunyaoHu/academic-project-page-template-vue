@@ -54,3 +54,59 @@ footer{text-align:center;padding:42px 18px;font-size:14px;color:#506078}
  .switches button{font-size:13px;padding:10px 12px}
  small{font-size:10px}
 }
+
+:root {
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --line: #dfe7f4;
+  --wash: #f4f7fc;
+  --ink: #132443;
+  --accent: #205bf5;
+}
+small,.caption { font:600 12px/1.6 var(--mono); letter-spacing:.08em; text-transform:uppercase }
+.caption { color:#526787; display:block; margin:12px 0 }
+.switches { gap:4px; margin:0 auto 26px; width:fit-content; max-width:100%; padding:5px; border-radius:16px; background:var(--wash) }
+.switches button { background:transparent; border-radius:12px; transition:background .18s }
+.switches button[aria-pressed=true] { box-shadow:0 3px 8px #194eb929 }
+.demo { padding:clamp(12px,2vw,24px); border:1px solid var(--line); border-radius:22px; box-shadow:0 8px 32px #173c7809; }
+.demo:is([data-view=Video],[data-view=Carousel],[data-view=GaussianSplats3D],[data-view=ImageSliderInner]) { padding:9px }
+.demo[data-view=ImageSliderInner] .el-row[style] { margin:0!important; border-radius:14px; overflow:hidden }
+.demo[data-view=ImageSliderInner] img { display:block }
+.demo .swiper { --swiper-navigation-size:24px; --swiper-theme-color:white }
+.toolbar,.choices,.pair { display:flex; align-items:center; justify-content:center; gap:10px }
+.toolbar { margin:14px auto 4px; flex-wrap:wrap; gap:4px }
+.toolbar .caption { margin:0 12px 0 0 }
+.toolbar button,.pair select { font:600 14px Arial; color:#435471; background:white; padding:9px 14px; border:0; border-radius:9px; cursor:pointer }
+.toolbar button[aria-pressed=true],.toolbar button:hover { color:#144fda; background:#eaf1ff }
+.toolbar input { width:65%; margin-right:16px; accent-color:var(--accent) }
+.pair { gap:4% }
+.pair figure { margin:0; width:48% }
+.pair img,.portrait,.choices img { display:block; width:100%; border-radius:12px; object-fit:contain }
+.pair select { margin-top:14px; width:min(190px,100%); text-transform:capitalize; border:1px solid var(--line) }
+.portrait { max-height:380px; margin:0 auto 20px }
+.choices button { padding:3px; border:2px solid transparent; background:none; cursor:pointer; border-radius:16px; width:18%; max-width:96px }
+.choices button[aria-pressed=true] { border-color:var(--accent) }
+.choices img { aspect-ratio:1; object-fit:cover }
+.demo h3 { font-size:23px; letter-spacing:-.03em; margin:0 }
+.demo p { margin:10px 0 20px }
+#method .katex-display { display:block; margin:0; padding:22px 6px; overflow-x:auto; overflow-y:hidden; text-align:center; background:var(--wash); border-radius:14px; color:var(--ink) }
+#method .katex-display>.katex { width:max-content; min-width:100%; padding:5px 0 }
+#method .caption { text-align:center; margin-bottom:0 }
+#method pre { background:#101c33; color:#cfe6ff; border-radius:12px; padding:16px; font:14px/1.7 var(--mono) }
+#method blockquote { margin:20px 0; padding-left:16px; border-left:3px solid var(--accent) }
+#method table { width:100%; display:table }
+#results .el-table { --el-table-header-bg-color:var(--wash); --el-table-header-text-color:var(--ink); --el-table-border-color:var(--line); border-radius:12px }
+#results .el-table table { display:table; overflow:visible }
+#results .el-table td,#results .el-table th { padding:12px 0 }
+.notes { text-align:left; color:#52617b }
+.notes details { padding:15px 0 }
+.notes details+details { border-top:1px solid var(--line) }
+.notes summary { color:var(--ink); font-weight:600; cursor:pointer }
+.notes details[open] summary { color:var(--accent); margin-bottom:10px }
+@media(max-width:600px){
+  .toolbar .caption:not(output){display:none}
+  .toolbar button{padding:9px 10px;font-size:13px}
+  #method .katex-display {font-size:14px}
+  .choices {gap:4px}
+  .demo {font-size:15px}
+  .switches button {flex:auto}
+}

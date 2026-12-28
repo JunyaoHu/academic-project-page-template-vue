@@ -1,91 +1,51 @@
-<script>
-export default {
-  data() {
-    return {
-      bibtex: [
-        "@article{junyaohu2023template,",
-        "    title={Academic Project Page Template Vue},",
-        "    author={Hu, Junyao},",
-        "    journal={GitHub},",
-        "    year={2023}",
-        "}",
-      ],
-    }
-  },
-  methods: {
-    copyVal() {
-      let oInput = document.createElement('textarea');
-      let text = document.getElementById('bibtex').innerText;
-      oInput.value = text;
-      document.body.appendChild(oInput);
-      oInput.select();
-      document.execCommand('Copy');
-      this.$message.success('Copy Successfully');
-      oInput.remove();
-    }
+<script setup>
+import { ref } from 'vue'
+const lines = [
+  '@article{junyaohu2023template,',
+  '  title   = {Academic Project Page Template Vue},',
+  '  author  = {Hu, Junyao},',
+  '  journal = {GitHub},',
+  '  year    = {2023}',
+  '}'
+]
+const label = ref('Copy BibTeX')
+let timer
+async function copy() {
+  try {
+    await navigator.clipboard.writeText(lines.join('\n'))
+    label.value = 'Copied ✓'
+  } catch {
+    const range = document.createRange()
+    range.selectNodeContents(document.querySelector('#bibtex'))
+    window.getSelection().removeAllRanges()
+    window.getSelection().addRange(range)
+    label.value = 'Selected · Ctrl+C'
   }
+  clearTimeout(timer)
+  timer = setTimeout(() => label.value='Copy BibTeX', 2400)
 }
-
 </script>
-
 <template>
-  <div>
-    <el-divider />
-      
-      <el-row justify="center">
-        <h1 class="section-title">BibTeX</h1>
-      </el-row>
-      
-      <el-row justify="center">
-        <el-col class='bibtex' :xs="24" :sm="20" :md="14" :lg="12" :xl="12" @click="copyVal()" >
-          <div style="text-align: center; color: var(--el-text-color-secondary); margin-top: 20px;">🖱️ Click here to copy BibTex.</div> 
-          <el-row>
-              <el-scrollbar style="margin: 0px 20px 5px 20px;">
-                <pre id="bibtex"><code v-for="b in bibtex">{{ b }}<br/></code></pre>
-              </el-scrollbar>
-          </el-row>
-        </el-col>
-      </el-row>
-
+  <div class="snippet">
+    <div class="bar">
+      <span>citation.bib</span>
+      <button @click="copy" aria-live="polite">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5Q15 3 12 3H6Q3 3 3 6V12Q3 15 5 15"/>
+        </svg>{{label}}
+      </button>
+    </div>
+    <pre id="bibtex"><code><template v-for="(line,i) in lines" :key="i"><span>{{line.split('{')[0]}}</span>{{line.slice(line.split('{')[0].length)}}{{i < lines.length-1 ? '\n' : ''}}</template></code></pre>
   </div>
 </template>
-
 <style scoped>
-
-.scrollbar-flex-content {
-  display: flex;
-}
-
-/* 卡片属性 */
-.bibtex {
-  margin: 20px 0px;
-  padding-top: 5px;
-  box-shadow: var(--el-box-shadow-light); 
-  border-radius: 10px;
-}
-
-/* 卡片悬浮 */
-.bibtex:hover {
-  box-shadow: var(--el-box-shadow); 
-}
-
-/* 卡片点击 */
-.bibtex:active{
-  box-shadow: var(--el-box-shadow-lighter); 
-}
-
-pre {
-  border: none;
-  border-radius: 0px;
-  padding: 10px;
-  background: none;
-}
-
-pre code {
-  font-size: 18px;
-  background: #ffffff;
-}
-
-
-
+.snippet { border-radius:18px; overflow:hidden; background:#101c33; color:#e3ecff; text-align:left }
+.bar,.bar button { display:flex; align-items:center; gap:8px }
+.bar { justify-content:space-between; padding:14px 22px; border-bottom:1px solid #ffffff22; color:#bacbeb; font:14px var(--mono) }
+.bar button { cursor:pointer; border:1px solid #ffffff26; color:white; background:#ffffff0c; border-radius:8px; padding:8px 12px }
+.bar button:hover { background:#ffffff20 }
+#bibtex { margin:0; padding:24px; white-space:pre-wrap; overflow-wrap:anywhere; font:clamp(13px,1.25vw,16px)/1.85 var(--mono) }
+code { font:inherit }
+code span { color:#87cbff }
+code span:first-child { color:#bdaaff }
 </style>
