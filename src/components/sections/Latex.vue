@@ -1,6 +1,13 @@
 <script setup>
 import 'katex/dist/katex.min.css'
-import { VueLatex } from 'vatex'
+import katex from 'katex'
+import { h } from 'vue'
+
+const VueLatex = ({ expression, displayMode }) =>
+  h(displayMode ? 'div' : 'span', {
+    innerHTML: katex.renderToString(expression, { displayMode, trust: false })
+  })
+VueLatex.props = { expression: String, displayMode: Boolean }
 </script>
 <template>
   <div class="math-note">

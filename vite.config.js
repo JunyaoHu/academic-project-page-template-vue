@@ -36,7 +36,7 @@ export default defineConfig(({mode}) => {
   return {
   define:{__SHOWCASE_SAMPLES__:JSON.stringify(process.env.VITE_SHOWCASE==='yes' && mode==='demo'
     ? JSON.parse(readFileSync('examples/garments2look/paper.json','utf8')).samples : [])},
-  build:{copyPublicDir:false},
+  build:{copyPublicDir:false,license:{fileName:'THIRD-PARTY.md'}},
 
   plugins: [
     {
@@ -61,7 +61,14 @@ export default defineConfig(({mode}) => {
         return {html:html.replace(/<title>.*?<\/title>/,()=>'<title>'+title+'</title>'),
           tags:meta.map(attrs=>({tag:'meta',attrs,injectTo:'head'}))}
       },
-      generateBundle(){
+      generateBundle(_,bundle){
+        if(Object.keys(bundle).some(file=>/KaTeX_.*\.(woff2?|ttf)$/.test(file))){
+          this.emitFile({type:'asset',fileName:'KATEX-FONTS.txt',source:readFileSync('KATEX-FONTS.txt')})
+        }
+        if(Object.values(bundle).some(chunk=>chunk.type==='chunk' &&
+          chunk.moduleIds.some(id=>id.replaceAll('\\','/').includes('/node_modules/echarts/')))){
+          this.emitFile({type:'asset',fileName:'ECHARTS-NOTICE.txt',source:readFileSync(new URL('./node_modules/echarts/NOTICE',import.meta.url))})
+        }
         for(const fileName of files)this.emitFile({type:'asset',fileName,source:readFileSync('public/'+fileName)})
       }
     },

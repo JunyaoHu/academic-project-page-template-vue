@@ -1,5 +1,16 @@
 # Source and license inventory
 
+**2026-12-29 · Local v2.0 review · Do not redistribute this candidate yet.**
+
+The previous website declaration is preserved in the [baseline README](https://github.com/JunyaoHu/academic-project-page-template-vue/blob/5028d04/README.md). The default footer links to CC BY-SA 4.0 for the adapted design. This does not grant rights over unrelated media or establish a separate software license.
+
+| Scope | Observed | Before public distribution |
+| --- | --- | --- |
+| Source checkout | Includes a modified Twikoo script even with comments disabled | Recover its missing companion notice and confirm modification rights, or omit the bundle from a public source release. |
+| Default gallery | Includes the MP4, images, OBJ textures, Lucy mesh and splat | Obtain provenance and permission per asset group or replace the fixtures. The model attribution now ships at model3d/obj/readme.txt. |
+| Case studies | 52 Garments2Look images and 15 Emotion-Director images in the example source directories | Document permission covering crops, depictions and reuse outside the papers. Check the four screenshot files under docs as well. |
+| JavaScript and styles | Vite emits THIRD-PARTY.md for each build. Chart builds also include ECHARTS-NOTICE.txt. | The 20 KaTeX 0.19.4 TTFs identify SIL OFL 1.1 in their name records. Builds containing these fonts include KATEX-FONTS.txt with the embedded credits and [OFL text](https://spdx.org/licenses/OFL-1.1.html). Refresh this file on font changes. Obtain the missing vue-3d-loader 2.2.4 MIT notice. The generated entry has no body. Check the [upstream revision](https://github.com/king2088/vue-3d-loader/tree/beaac6313a7eba9c79b4f312cbb5713e97fff384). |
+
 This is a local review record. The source tree, rendered pages, screenshots and downloadable archives need separate review before release.
 
 ## Website and code
@@ -17,7 +28,7 @@ The original repository credits [Nerfies](https://nerfies.github.io/) and declar
 ## Gallery assets
 
 - public/model3d/obj/readme.txt attributes the model to Reallusion iClone via Google 3D Warehouse. Preserve it. Confirm the exact redistribution terms for the mesh, materials and textures.
-- Confirm provenance of Lucy100k.ply against the [Stanford repository](https://graphics.stanford.edu/data/3Dscanrep/). The file name alone does not demonstrate permission.
+- Confirm provenance of Lucy100k.ply against the [Stanford repository](https://graphics.stanford.edu/data/3Dscanrep/). The file name alone does not demonstrate permission. Stanford allows free redistribution under its stated conditions and restricts commercial use. Do not assume a general commercial grant for a derivative.
 - No per-file grants identified for cotton-mirror.splat, the local MP4, carousel, image selectors, wipe, object or sequence fixtures. Replace with owned fixtures or record authorization before publishing.
 - The optional modified Twikoo bundle references a companion notice absent from this checkout. Keep comments disabled until that notice and source terms are recovered. The script is excluded from the default site build.
 - Inactive models, font, icons and old Vue layouts were retired in this revision. Version history still contains earlier files.

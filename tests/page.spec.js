@@ -27,6 +27,15 @@ test('page contract and local assets',async({page,request})=>{
       if(g.items.length>1)await section.getByRole('button',{name:label,exact:true}).first().click()
       await expect(section.locator('.demo')).toHaveAttribute('data-view',key)
       await expect(section.locator('.demo > *').first()).toBeVisible()
+      if(key==='Carousel')await expect(section.locator('.swiper-initialized')).toBeVisible()
+      if(key==='Echart')await expect(section.locator('canvas').first()).toBeVisible()
+      if(key==='Latex'||key==='Markdown'){
+        const formula=section.locator('.katex-display').first()
+        await expect(formula).toBeVisible()
+        await expect(section.locator('.katex-error')).toHaveCount(0)
+        await page.evaluate(()=>document.fonts.ready)
+        expect(await formula.evaluate(el=>el.scrollHeight<=el.clientHeight+1)).toBe(true)
+      }
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),key).toBe(true)
     }
   }

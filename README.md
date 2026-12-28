@@ -102,6 +102,8 @@ The workflow checks pull requests and pushes. A successful push build on main pu
 
 ### 2026-12-29 · Paperform v2 major update (local preview, unreleased)
 
+[Read the v2.0 release notes](RELEASE-NOTES.md)
+
 Start with a paper PDF and figures. Your coding assistant can design the page around the paper’s central question, or you can configure the site yourself in `paper.json`.
 
 - **From paper to page.** The new authoring skill guides your assistant through publication versions, author order, figure numbers and homepage links before it selects a figure and an interaction to explain the result.

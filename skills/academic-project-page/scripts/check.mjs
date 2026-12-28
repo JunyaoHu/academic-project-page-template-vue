@@ -34,7 +34,7 @@ export function loadPage(path = process.env.PAPER_FILE || 'paper.json', forceDem
         if(statSync('public/'+folder+'/'+file).isFile())asset(folder+'/'+file.replaceAll('\\','/'))
       }
     }
-    for(const file of ['3dgs/cotton-mirror.splat','model3d/ply/Lucy100k.ply','model3d/obj/male02.obj','model3d/obj/male02.mtl'])asset(file)
+    for(const file of ['3dgs/cotton-mirror.splat','model3d/ply/Lucy100k.ply','model3d/obj/male02.obj','model3d/obj/male02.mtl','model3d/obj/readme.txt'])asset(file)
     for(const match of readFileSync('public/model3d/obj/male02.mtl','utf8').matchAll(/^map_Kd (.+)$/gm))asset('model3d/obj/'+match[1].trim())
     if(demo.commentEnv)asset('twikoo/twikoo.junyaohu.js')
     for(const g of demo.groups)for(const [key] of g.items)if(!existsSync('src/components/sections/'+key+'.vue'))fail('Missing component '+key)

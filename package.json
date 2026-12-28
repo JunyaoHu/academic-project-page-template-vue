@@ -17,17 +17,16 @@
   "dependencies": {
     "@mdx-js/rollup": "^3.1.0",
     "@mkkellogg/gaussian-splats-3d": "^0.4.6",
-    "echarts": "^5.4.3",
+    "echarts": "^6.1.0",
     "element-plus": "^2.9.1",
-    "katex": "^0.13.24",
+    "katex": "^0.19.4",
     "rehype-katex": "^7.0.1",
     "remark-gfm": "^4.0.0",
     "remark-math": "^6.0.0",
-    "swiper": "^10.3.1",
-    "vatex": "^0.1.0",
+    "swiper": "^14.5.0",
     "vue": "^3.3.4",
     "vue-3d-loader": "^2.2.4",
-    "vue-echarts": "^6.6.8",
+    "vue-echarts": "^8.4.0",
     "vue3-compare-image": "^1.2.5"
   },
   "devDependencies": {
@@ -36,5 +35,8 @@
     "marked": "^16.4.2",
     "rehype-highlight": "^7.0.2",
     "vite": "^7.3.8"
+  },
+  "overrides": {
+    "katex": "$katex"
   }
 }

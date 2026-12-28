@@ -93,7 +93,7 @@ onMounted(()=>{
     <section v-if="p.commentEnv" class="panel"><h2>Discussion</h2><component :is="widgets.Comment"/></section>
   </main>
   <footer>Inspired by <a href="https://nerfies.github.io/">Nerfies</a> · Built with Vue and Vite ·
-    <a href="https://github.com/JunyaoHu/academic-project-page-template-vue">Junyao Hu ↗</a>
+    <a href="https://github.com/JunyaoHu/academic-project-page-template-vue">Junyao Hu ↗</a> · Adapted website design · <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
   </footer>
   <el-backtop :right="18" :bottom="24"/>
 </template>

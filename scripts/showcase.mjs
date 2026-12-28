@@ -14,7 +14,7 @@ build('.',out)
 for(const slug of ['garments2look','emotion-director']){
   const dir=mkdtempSync(resolve('.case-build-'))
   try{
-    for(const name of ['index.html','vite.config.js','src','skills'])cpSync(name,resolve(dir,name),{recursive:true})
+    for(const name of ['index.html','KATEX-FONTS.txt','vite.config.js','src','skills'])cpSync(name,resolve(dir,name),{recursive:true})
     cpSync('examples/'+slug,dir,{recursive:true})
     appendFileSync(resolve(dir,'src/main.js'),"\nimport './"+(slug==='garments2look'?'atelier':'cinema')+".css'\n")
     build(dir,resolve(out,'examples',slug),slug)
