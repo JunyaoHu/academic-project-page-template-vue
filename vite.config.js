@@ -8,6 +8,12 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import remarkGfm from 'remark-gfm';
 
+function pagesBase() {
+  const [owner, repo] = (process.env.GITHUB_REPOSITORY || '').split('/')
+  if (!repo || repo.toLowerCase() === owner.toLowerCase() + '.github.io') return '/'
+  return `/${repo}/`
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
@@ -23,7 +29,7 @@ export default defineConfig({
       ],
     }),
   ],
-  base:'/academic-project-page-template-vue',
+  base: process.env.VITE_BASE || pagesBase(),
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))

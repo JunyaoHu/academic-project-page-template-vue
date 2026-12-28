@@ -1,3 +1,11 @@
+# Paperform · v2 local preview
+
+Use Node 22, run `npm ci` and `npm run dev`. Open the printed URL to preview the gallery. Edit [src/project.js](src/project.js) and set theme to minimal, cinematic or editorial to show a paper directly. See [AGENTS.md](AGENTS.md) for the content schema. The AI button copies instructions for your own assistant. No paper is uploaded by this site.
+
+The original Vue examples are available at `?legacy`. Their assets still ship in the build. The instructions below describe that original demo.
+
+---
+
 # academic-project-page-template-vue
 
 ![img](https://github.com/user-attachments/assets/0b6084a8-ad9c-4a1b-81b2-1f9591c7eabb)
@@ -64,18 +72,9 @@ Click `Create a new repository` to create a new copied repository based on this 
 
 Reference: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#creating-a-repository-for-your-site
 
-**2. Github: Edit vite config**
+**2. GitHub Pages path**
 
-in file `vite.config.js`, you should edit the `base` to your repo name xxx
-
-- if your repo name is `yourname.github.io`, set `base:'/',`
-- if your repo name is `xxx`, set `base:'/xxx',`
-
-```
-base:'/xxx',
-```
-
-> This step is just so that you can intuitively understand that the website can work normally in your repository, and you can also make modifications manually in the following steps. 
+The included workflow detects both project sites and user sites from GitHub's repository name. Local development uses /. For a custom domain served at the root, set VITE_BASE to / in the build step's env. For other hosts, use e.g. npm run build -- --base=/research/.
 
 **3. Github: Publish**
 
@@ -87,13 +86,13 @@ Reference: https://docs.github.com/en/pages/getting-started-with-github-pages/co
 
 **4. Local PC: Prepare Vue environment**
  - install nodejs: (https://nodejs.org/zh-cn)
- - install vue: `npm create vue@latest` (https://cn.vuejs.org/guide/quick-start.html)
+ - Use Node.js 22. This repository already includes Vue.
   
 **5. Local PC: `Git clone` your new repo xxx**
 
 **6. Local PC: install dependencies**
 
-`npm i` to install necessary vue dependencies 
+`npm ci` to install necessary Vue dependencies
 
 **7. Local PC: Edit and preview your website**
 
@@ -106,6 +105,18 @@ Reference: https://docs.github.com/en/pages/getting-started-with-github-pages/co
 **9. After the first deployment**
 
 If you want to update your website again, you can edit your website locally and git push to your repo, `gh-pages` branch and the website will be both updated automatically soon.
+
+## Customize with an AI coding assistant
+
+Open the cloned repository and give your assistant the paper and approved assets. Try this prompt:
+
+> Read src/components/Main.vue and the section components. Use my paper to update the title, authors, affiliations, abstract, links and BibTeX. Preserve author order. List any missing information instead of inventing it. Remove unused demos and matching navigation links. Check the banner, footer and index.html for template metadata. Run npm run build and preview at mobile and desktop widths. Show me the diff before publishing.
+
+### 3D Gaussian splats
+
+Click **Explore in 3D** to download the scene. To change it, put a file in public/3dgs/ and use `<GaussianSplats3D src="3dgs/example.splat" />` in Main.vue. Adjust the camera and scale in GaussianSplats3D.vue for your capture.
+
+If loading fails, open the model link in the error panel. A 404 or HTML page usually means a wrong base path, filename case or missing deployed file. The bundled cotton-mirror.splat is 8,695,296 bytes. If the file is correct, check the browser console for WebGL or worker errors.
 
 ## How to edit this template?
 

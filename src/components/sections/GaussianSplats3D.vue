@@ -1,31 +1,76 @@
 <script setup lang="ts">
-import { onMounted } from 'vue';
-import * as GaussianSplats3D from '@mkkellogg/gaussian-splats-3d';
+import { onBeforeUnmount, ref } from 'vue'
 
-onMounted(() => {
-    const gs = document.getElementById('gs');
-    if (gs) {
-        const viewer = new GaussianSplats3D.Viewer({
-            'rootElement': gs,
-            'cameraUp': [0, -1, 0],
-            'initialCameraPosition': [-2.13, -0.50, -4.63],
-            'initialCameraLookAt': [-0.08, 0.89, -1.36],
-            'sharedMemoryForWorkers': false,
-        });
-        viewer.addSplatScene('./3dgs/cotton-mirror.splat', {
-            'splatAlphaRemovalThreshold': 5,
-            'showLoadingUI': true,
-            'position': [0, 1, -1],
-            'rotation': [0, 0, 0, 1],
-            'scale': [0.18, 0.18, 0.18]
-        })
-        .then(() => {
-            viewer.start();
-            viewer.perspectiveControls.stopListenToKeyEvents();
-            viewer.orthographicControls.stopListenToKeyEvents();
-        });
+const props = defineProps({ src: { type: String, default: '3dgs/cotton-mirror.splat' } })
+const url = new URL(props.src, new URL(import.meta.env.BASE_URL, document.baseURI)).href
+const host = ref<HTMLElement>()
+const state = ref('idle')
+let viewer: any
+const controller = new AbortController()
+let disposed = false
+
+async function release() {
+  const current = viewer
+  viewer = undefined
+  try { await current?.dispose() } catch (error) { console.warn(error) }
+  host.value?.replaceChildren()
+}
+
+onBeforeUnmount(() => {
+  disposed = true
+  controller.abort()
+  void release()
+})
+
+async function load() {
+  let objectUrl = ''
+  state.value = 'loading'
+  try {
+    const GaussianSplats3D = await import('@mkkellogg/gaussian-splats-3d')
+    if (disposed) return
+    // Handle HTTP errors before handing data to the viewer's internal loader.
+    const response = await fetch(url, { signal: controller.signal })
+    if (!response.ok) throw new Error('HTTP ' + response.status)
+    const file = await response.blob()
+    if (disposed) return
+    const path = new URL(url).pathname.toLowerCase()
+    const { SceneFormat } = GaussianSplats3D
+    const format = path.endsWith('.ksplat') ? SceneFormat.KSplat
+      : path.endsWith('.ply') ? SceneFormat.Ply : SceneFormat.Splat
+    if (!file.size || file.type.includes('text/html') ||
+        (format === SceneFormat.Splat && file.size % 32 !== 0)) {
+      throw new Error('Invalid scene file')
     }
-});
+    objectUrl = URL.createObjectURL(file)
+    viewer = new GaussianSplats3D.Viewer({
+      'rootElement': host.value,
+      'cameraUp': [0, -1, 0],
+      'initialCameraPosition': [-2.13, -0.50, -4.63],
+      'initialCameraLookAt': [-0.08, 0.89, -1.36],
+      'sharedMemoryForWorkers': false,
+    });
+    await viewer.addSplatScene(objectUrl, {
+      format,
+      'splatAlphaRemovalThreshold': 5,
+      'showLoadingUI': false,
+      'position': [0, 1, -1],
+      'rotation': [0, 0, 0, 1],
+      'scale': [0.18, 0.18, 0.18]
+    })
+    if (disposed) return
+    viewer.start()
+    viewer.perspectiveControls?.stopListenToKeyEvents()
+    viewer.orthographicControls?.stopListenToKeyEvents()
+    state.value = 'ready'
+  } catch (error) {
+    if (disposed) return
+    console.error('3DGS load failed', url, error)
+    await release()
+    state.value = 'error'
+  } finally {
+    if (objectUrl) URL.revokeObjectURL(objectUrl)
+  }
+}
 </script>
 
 <template>
@@ -44,7 +89,19 @@ onMounted(() => {
           we can visualize 3DGS models here.
           </p>
           <el-col :xs="16" :sm="21" style="margin: 0px auto;">
-            <div id="gs" class="gs-container"></div>
+            <div class="scene">
+              <div ref="host" class="viewport"></div>
+              <div v-if="state !== 'ready'" class="overlay" aria-live="polite">
+                <p v-if="state === 'error'">
+                  Could not display the scene. Check the
+                  <a :href="url" target="_blank" rel="noopener">model file</a>
+                  and WebGL support.
+                </p>
+                <el-button type="primary" round :disabled="state === 'loading'" @click="load">
+                  {{ state === 'loading' ? 'Loading…' : state === 'error' ? 'Retry' : 'Explore in 3D' }}
+                </el-button>
+              </div>
+            </div>
           </el-col>
         </el-col>
       </el-row>
@@ -52,36 +109,23 @@ onMounted(() => {
   </template>
 
 
-<style>
-
-.gs-container {
-  width: 100%;
+<style scoped>
+.scene {
+  position: relative;
   aspect-ratio: 16 / 9;
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at top, #234269, #101827);
 }
-
-.spinnerPrimary0 {
-  display: none !important;
+.viewport, .overlay { position: absolute; inset: 0; }
+.overlay {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: 1rem;
+  text-align: center;
+  color: white;
 }
-
-.spinnerOuterContainer0 {
-  height: 100% !important;
-  margin: 0 auto !important;
-  top: 0 !important;
-  left: 0 !important;
-}
-
-.spinnerContainerPrimary0 {
-  padding-top: 0% !important;
-  position: relative !important;
-  transform: none !important;
-  width: fit-content !important;
-  margin: 0 auto !important;
-  left: 0 !important;
-  padding: 10px 20px !important;
-}
-
-.messageContainerPrimary0 {
-  padding-top: 0% !important;
-}
-
+.overlay a { color: #a5dcff; }
 </style>

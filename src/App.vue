@@ -1,154 +1,43 @@
-<script>
-
-import Header from './components/Header.vue'
-import Main from './components/Main.vue'
-import Footer from './components/Footer.vue'
-
-export default {
-  components: {
-    Header,
-    Main,
-    Footer,
-  }
+<script setup>
+import Field from './Field.vue'
+import {project as p} from './project'
+import {ref} from 'vue'
+import './site.css'
+const names=['Minimal','Cinematic','Editorial']
+const id=names.findIndex(n=>n.toLowerCase()===(p.theme||new URLSearchParams(location.search).get('theme')))
+const prompt='Read AGENTS.md and my paper. Fill src/project.js with verified metadata, links, figures and sections. Preserve author order. Flag missing details. Check the mobile layout and run npm run build. Do not publish.'
+const label=ref('Copy prompt')
+async function copy(){
+ try{await navigator.clipboard.writeText(prompt);label.value='Copied ✓'}
+ catch{label.value='Select the prompt above to copy'}
 }
-
+if(id>=0) document.title=p.title+' — '+p.subtitle
 </script>
-
 <template>
-    <div>
-      
-      <el-container>
-        <el-header><Header/></el-header>
-        <el-main><Main/></el-main>
-        <el-footer><Footer/></el-footer>
-      </el-container>
-      
-      <!-- 回到顶部 -->
-      <el-backtop :right="40" :bottom="80" />
-    </div>
+<main v-if="id<0">
+<nav><a class="brand" href="./"><svg width="34" viewBox="0 0 36 36" fill="#205bf5"><path d="M1 11 18 2l17 9-17 9zM1 18l5-2.6 12 6.3 12-6.3 5 2.6-17 9zM1 25l5-2.6 12 6.3 12-6.3 5 2.6-17 9z"/></svg>Paperform</a>
+<a href="#templates">Templates</a><a href="?legacy">Components</a><a href="#start">Quick start</a>
+<a class="git" href="https://github.com/JunyaoHu/academic-project-page-template-vue">GitHub ↗</a></nav>
+<div class="hero"><Field/><section>
+<small>● &nbsp; OPEN-SOURCE VUE TEMPLATE &nbsp; / &nbsp; V2</small>
+<h1>Academic project <em>pages</em></h1>
+<p>Turn your paper into an interactive research website.<br>Start with a template and customize it with AI.</p>
+<div class="actions"><a class="primary" href="#templates">Explore templates &nbsp; ↓</a><a href="#start">✧ &nbsp; Start with AI</a></div>
+</section></div>
+<section id="templates"><div class="heading"><h2>Choose a style</h2><span>One paper, three layouts.</span></div>
+<div class="grid"><a v-for="(name,n) in names" :key="name" :href="'?theme='+name.toLowerCase()">
+<div class="thumb" :class="name"><Field :kind="n"/><strong>{{p.title}}</strong></div>
+<b>{{name}} <span>↗</span></b></a></div></section>
+<section id="start"><small>QUICK START</small><h2>Build with AI</h2>
+<p>Open the v2 folder in your coding assistant. Attach your paper and figures, then paste this prompt.</p>
+<blockquote>{{prompt}}</blockquote><button class="primary" @click="copy">{{label}}</button>
+<details><summary>Prefer to edit manually?</summary>Run npm ci and npm run dev. Edit src/project.js, set theme to minimal, cinematic or editorial, then run npm run build.</details></section>
+</main>
+<article v-else :class="names[id]">
+<nav v-if="!p.theme"><a href="./">← Templates</a><a v-for="(name,n) in names" :key="name" :aria-current="id===n?'page':null" :href="'?theme='+name.toLowerCase()">{{name}}</a></nav>
+<div class="cover"><div><small>{{p.venue}}</small><h1>{{p.title}}</h1><h2>{{p.subtitle}}</h2><p>{{p.authors}}</p>
+<a v-for="link in p.links" :key="link.label" :href="link.url">{{link.label}} ↗ &nbsp;</a></div>
+<img v-if="p.image" :src="p.image" :alt="p.subtitle"><Field v-else :kind="id"/></div>
+<section v-for="s in p.sections" :key="s.title"><h2>{{s.title}}</h2><p>{{s.text}}</p><img v-if="s.image" :src="s.image" :alt="s.alt || s.title"></section>
+</article>
 </template>
-
-<style>
-
-h1 {
-  font-family: "MyFont", Verdana, sans-serif;
-  letter-spacing: 2px;
-  font-size: 28px;
-  margin: 0px;
-  text-align: center;
-}
-
-h2, h3, h4, h5, h6 {
-  font-family: "MyFont", Verdana, sans-serif;
-  letter-spacing: 2px;
-}
-
-.el-header {
-  padding: 0px;
-}
-
-.el-footer {
-  padding: 0px;
-}
-
-p, li {
-  font-size: 16px;
-  line-height: 1.75rem;
-}
-
-code {
-  font-family: 'Consolas', monospace;
-  border-radius: 5px;
-  padding: 2px 5px;
-  background: #f2f2f2;
-  color: black;
-}
-
-pre {
-  border-radius: 5px;
-  padding: 10px;
-  background: #f2f2f2;
-  line-height: 1.4rem;
-}
-
-pre:not(pre[id=bibtex]) {
-  overflow-x: auto;
-}
-
-pre code {
-  font-size: 16px;
-  color: black;
-  border: none;
-  padding: 0px;
-}
-
-blockquote {
-  border-left: 5px solid #bcbcbc;
-  padding: 10px 20px 10px 20px;
-  margin: 0px;
-  background: #f6f6f6;
-}
-
-blockquote > p {
-  margin-block-start: 0.5em;
-  margin-block-end: 0.5em;
-}
-
-/* 链接颜色装饰 */
-a {
-  color: #3273dc;
-  text-decoration: none;
-}
-
-/* 鼠标焦点悬浮在链接上的颜色装饰 */
-a:hover {
-  color: #848484;
-  border-bottom: dotted;
-}
-
-p > img {
-  width: 80%;
-  display: block;
-  margin: 0 auto;
-  border-radius: 10px;
-  box-shadow: 1px 1px 4px 1px #afafaf;
-}
-
-table {
-  border-collapse: collapse;
-  width: max-content;
-  max-width: 100%;
-  margin: 0 auto;
-  display:block;
-  overflow-x:auto;
-}
-
-thead {
-  border-bottom-width: 1px;
-  border-top-width: 2px;
-  border-left-width: 0px;
-  border-right-width: 0px;
-  border-style: solid;
-  border-color: rgb(0 0 0);
-}
-
-tbody tr:last-child {
-  border-bottom-width: 2px;
-  border-top-width: 0px;
-  border-left-width: 0px;
-  border-right-width: 0px;
-  border-style: solid;
-  border-color: rgb(0 0 0);
-}
-
-th, td {
-    padding-left: 1rem;
-    padding-right: 1rem;
-}
-
-.katex-display {
-  overflow-x: auto;
-  overflow-y: hidden;
-}
-
-</style>
