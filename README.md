@@ -2,6 +2,8 @@
 
 **One paper. One prompt. Your own research website.**
 
+**English** · [简体中文](README.zh-CN.md)
+
 Paperform turns a manuscript and its figures into a Vue research page with the help of your coding assistant. Start with a local preview, inspect the evidence, and keep the source.
 
 [Start with AI](#start-with-ai) · [Build by hand](#build-by-hand) · [Component guide](skills/academic-project-page/references/components.md) · [Community sites](EXAMPLES.md)
@@ -91,7 +93,7 @@ Set PW_CHANNEL to msedge to use installed Edge. Verification checks the manifest
 | npm run check | Manifest validation and negative tests |
 | npm run build | Selected site in dist |
 | npm run demo | Default template in dist-demo |
-| npm run showcase | Local README, gallery and both studies in dist-showcase |
+| npm run showcase | Bilingual README, gallery and both studies in dist-showcase |
 | npm test | Browser checks for the selected dist |
 
 The workflow checks pull requests and pushes. A successful push build on main publishes dist to gh-pages. GitHub project paths are detected automatically. Set VITE_BASE to / for a custom root domain or /repo/ for a subpath. Provide a canonical URL ending in a slash for social image resolution. See [showcase notes](examples/README.md) before preparing a separate multi-page deployment.
