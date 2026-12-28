@@ -1,4 +1,4 @@
-@import 'katex/dist/katex.min.css';
+
 *{box-sizing:border-box}
 body,h1,h2{margin:0}
 body{font:17px/1.7 Arial,sans-serif;color:#101b34;--el-color-primary:#205bf5}

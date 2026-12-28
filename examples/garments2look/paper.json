@@ -1,0 +1,320 @@
+{
+  "title": "Garments2Look: A Multi-Reference Dataset for High-Fidelity Outfit-Level Virtual Try-On with Clothing and Accessories",
+  "venue": "CVPR 2026",
+  "authors": [
+    {
+      "name": "Junyao Hu¹",
+      "url": "https://junyaohu.github.io/"
+    },
+    {
+      "name": "Zhongwei Cheng²",
+      "url": "https://scholar.google.com/citations?user=ayN-dVwAAAAJ"
+    },
+    {
+      "name": "Waikeung Wong¹",
+      "url": "https://research.polyu.edu.hk/en/persons/wai-keung-wong-2/"
+    },
+    {
+      "name": "Xingxing Zou¹*",
+      "url": "https://research.polyu.edu.hk/en/persons/xingxing-zou/"
+    }
+  ],
+  "links": [
+    {
+      "label": "Paper PDF",
+      "url": "https://arxiv.org/pdf/2603.14153"
+    },
+    {
+      "label": "Code",
+      "url": "https://github.com/ArtmeScienceLab/Garments2Look"
+    },
+    {
+      "label": "Dataset",
+      "url": "https://huggingface.co/datasets/ArtmeScienceLab/Garments2Look"
+    },
+    {
+      "label": "Model",
+      "url": "https://huggingface.co/ArtmeScienceLab/Garments2Look-LoRA"
+    }
+  ],
+  "abstract": "A virtual try-on system can reproduce each garment and still get the outfit wrong. A shirt may need to be tucked in, a jacket left open, or a bag carried in a particular way. Garments2Look pairs 80,041 looks with 3 to 12 reference items each, spanning 40 major categories and over 300 subcategories. Each pair includes descriptions of the individual items and how they are worn together. The dataset combines real and synthesized examples screened by automated checks and human reviewers. Evaluations of virtual try-on and general image editing models reveal persistent errors in garment identity, layering and styling.",
+  "samples": [
+    {
+      "methods": [
+        {
+          "name": "Nano Banana",
+          "src": "paper/s10-0.jpeg"
+        },
+        {
+          "name": "QIE-2509",
+          "src": "paper/s10-1.jpeg"
+        },
+        {
+          "name": "QIE-2509 + FT",
+          "src": "paper/s10-2.jpeg"
+        },
+        {
+          "name": "Ground truth",
+          "src": "paper/s10-3.jpeg"
+        }
+      ],
+      "items": [
+        {
+          "src": "paper/ref0-0.jpeg",
+          "name": "Tank top"
+        },
+        {
+          "src": "paper/ref0-1.jpeg",
+          "name": "Asymmetric coat"
+        },
+        {
+          "src": "paper/ref0-2.jpeg",
+          "name": "Leather skirt"
+        },
+        {
+          "src": "paper/ref0-3.jpeg",
+          "name": "Mary Janes"
+        },
+        {
+          "src": "paper/ref0-4.jpeg",
+          "name": "Tote bag"
+        }
+      ],
+      "question": "Is the coat open, with the top tucked into the skirt?"
+    },
+    {
+      "methods": [
+        {
+          "name": "Nano Banana",
+          "src": "paper/s11-0.jpeg"
+        },
+        {
+          "name": "QIE-2509",
+          "src": "paper/s11-1.jpeg"
+        },
+        {
+          "name": "QIE-2509 + FT",
+          "src": "paper/s11-2.jpeg"
+        },
+        {
+          "name": "Ground truth",
+          "src": "paper/s11-3.jpeg"
+        }
+      ],
+      "items": [
+        {
+          "src": "paper/ref1-0.jpeg",
+          "name": "Striped shirt"
+        },
+        {
+          "src": "paper/ref1-1.jpeg",
+          "name": "Denim shorts"
+        },
+        {
+          "src": "paper/ref1-2.jpeg",
+          "name": "Raffia slides"
+        },
+        {
+          "src": "paper/ref1-3.jpeg",
+          "name": "Raffia pouch"
+        },
+        {
+          "src": "paper/ref1-4.jpeg",
+          "name": "Leather belt"
+        }
+      ],
+      "question": "Follow the stripes from the rolled sleeves to the front tuck."
+    },
+    {
+      "methods": [
+        {
+          "name": "Nano Banana",
+          "src": "paper/s12-0.jpeg"
+        },
+        {
+          "name": "QIE-2509",
+          "src": "paper/s12-1.jpeg"
+        },
+        {
+          "name": "QIE-2509 + FT",
+          "src": "paper/s12-2.jpeg"
+        },
+        {
+          "name": "Ground truth",
+          "src": "paper/s12-3.jpeg"
+        }
+      ],
+      "items": [
+        {
+          "src": "paper/ref2-0.jpeg",
+          "name": "Dress"
+        },
+        {
+          "src": "paper/ref2-1.jpeg",
+          "name": "Down vest"
+        },
+        {
+          "src": "paper/ref2-2.jpeg",
+          "name": "Wool cardigan"
+        },
+        {
+          "src": "paper/ref2-3.jpeg",
+          "name": "Sweatpants"
+        },
+        {
+          "src": "paper/ref2-4.jpeg",
+          "name": "Ballet flats"
+        },
+        {
+          "src": "paper/ref2-5.jpeg",
+          "name": "Bow headband"
+        }
+      ],
+      "question": "Check the cardigan tied over the shoulders and the vest underneath."
+    },
+    {
+      "methods": [
+        {
+          "name": "Nano Banana",
+          "src": "paper/s13-0.jpeg"
+        },
+        {
+          "name": "QIE-2509",
+          "src": "paper/s13-1.jpeg"
+        },
+        {
+          "name": "QIE-2509 + FT",
+          "src": "paper/s13-2.jpeg"
+        },
+        {
+          "name": "Ground truth",
+          "src": "paper/s13-3.jpeg"
+        }
+      ],
+      "items": [
+        {
+          "src": "paper/ref3-0.jpeg",
+          "name": "Argyle polo"
+        },
+        {
+          "src": "paper/ref3-1.jpeg",
+          "name": "Tennis skirt"
+        },
+        {
+          "src": "paper/ref3-2.jpeg",
+          "name": "Loafers"
+        },
+        {
+          "src": "paper/ref3-3.jpeg",
+          "name": "Crossbody bag"
+        },
+        {
+          "src": "paper/ref3-4.jpeg",
+          "name": "Earrings"
+        },
+        {
+          "src": "paper/ref3-5.jpeg",
+          "name": "Watch"
+        },
+        {
+          "src": "paper/ref3-6.jpeg",
+          "name": "Belt"
+        }
+      ],
+      "question": "Trace the bag strap across the argyle pattern."
+    },
+    {
+      "methods": [
+        {
+          "name": "Nano Banana",
+          "src": "paper/s14-0.jpeg"
+        },
+        {
+          "name": "QIE-2509",
+          "src": "paper/s14-1.jpeg"
+        },
+        {
+          "name": "QIE-2509 + FT",
+          "src": "paper/s14-2.jpeg"
+        },
+        {
+          "name": "Ground truth",
+          "src": "paper/s14-3.jpeg"
+        }
+      ],
+      "items": [
+        {
+          "src": "paper/ref4-0.jpeg",
+          "name": "Linen shirt"
+        },
+        {
+          "src": "paper/ref4-1.jpeg",
+          "name": "Down vest"
+        },
+        {
+          "src": "paper/ref4-2.png",
+          "name": "Wide-leg pants"
+        },
+        {
+          "src": "paper/ref4-3.png",
+          "name": "Loafers"
+        },
+        {
+          "src": "paper/ref4-4.png",
+          "name": "Tote bag"
+        },
+        {
+          "src": "paper/ref4-5.jpeg",
+          "name": "Sunglasses"
+        },
+        {
+          "src": "paper/ref4-6.png",
+          "name": "Necklace"
+        }
+      ],
+      "question": "Check the sunglasses, necklace and tote against the shirt and vest."
+    }
+  ],
+  "sections": [
+    {
+      "title": "How a look is built",
+      "text": "The authors collect paired looks and individual items, assemble additional outfits, synthesize try-on images and screen the results. The evaluation separates garment consistency, layering accuracy and styling accuracy.",
+      "image": "paper/pipeline.png",
+      "alt": "Figure 2. Data collection, synthesis, filtering and evaluation."
+    },
+    {
+      "title": "What the labels capture",
+      "text": "The annotations describe which item sits on top, where one item hides another and how an accessory is worn. They distinguish, for example, a sweater tied around the waist from one draped over the shoulders.",
+      "image": "paper/annotations.png",
+      "alt": "Figure S1. Text annotations, layering order and wearing techniques."
+    }
+  ],
+  "bibtex": "@inproceedings{cvpr2026garments2look,\n    title={Garments2Look: A Multi-Reference Dataset for High-Fidelity Outfit-Level Virtual Try-On with Clothing and Accessories},\n    author={Hu, Junyao and Cheng, Zhongwei and Wong, Waikeung and Zou, Xingxing},\n    booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n    year={2026}\n}",
+  "homeLinks": [
+    {
+      "label": "Junyao Hu",
+      "role": "First author",
+      "url": "https://junyaohu.github.io/"
+    },
+    {
+      "label": "ArtmeScienceLab · GitHub",
+      "role": "Research lab",
+      "url": "https://github.com/ArtmeScienceLab"
+    },
+    {
+      "label": "More research",
+      "role": "Publications",
+      "url": "https://junyaohu.github.io/publication/"
+    }
+  ],
+  "institutions": [
+    {
+      "label": "¹ The Hong Kong Polytechnic University",
+      "url": "https://www.polyu.edu.hk/"
+    },
+    {
+      "label": "² Huhu AI Inc."
+    }
+  ],
+  "authorNote": "* Corresponding author"
+}

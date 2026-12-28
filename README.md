@@ -1,33 +1,50 @@
-# Paperform · Academic Project Page
+# Paperform
 
-A single-page Vue template for research papers. Let readers inspect aligned images, replay synchronized clips, explore a 3D scene and copy a citation. The included gallery demonstrates controls with illustrative data.
+**One paper. One prompt. Your own research website.**
 
-[Authoring skill](skills/academic-project-page/SKILL.md) · [Component catalog](skills/academic-project-page/references/components.md) · [Community examples](EXAMPLES.md) · [Contributing](CONTRIBUTING.md)
+Paperform turns a manuscript and its figures into a Vue research page with the help of your coding assistant. Start with a local preview, inspect the evidence, and keep the source.
 
-![Local template preview](docs/preview.png)
+[Start with AI](#start-with-ai) · [Build by hand](#build-by-hand) · [Component guide](skills/academic-project-page/references/components.md) · [Community sites](EXAMPLES.md)
 
-## Try the gallery locally
+[![Two paper designs. An editorial outfit viewer and a cinematic emotion explorer.](docs/gallery.png)](examples/)
 
-Use Node 22.12+ and npm. Run these commands from the repository root.
+## Two papers, two reading experiences
+
+| [Garments2Look ↗](examples/garments2look/) | [Emotion-Director ↗](examples/emotion-director/) |
+| --- | --- |
+| **CVPR 2026 · Outfit-level virtual try-on** | **IEEE TAFFC 2026 · Affective image generation** |
+| Start with five reference outfits. Follow the same look through three methods and ground truth. Move the magnifier to inspect where a coat opens or a bag strap disappears. | Keep the subject fixed and change the intended emotion. Compare eight manuscript examples, read their rewritten prompts and examine three pairs of artistic treatments. |
+| [View the full layout](docs/garments2look.jpg) · [Source paper](https://arxiv.org/abs/2603.14153) | [View the full layout](docs/emotion-director.jpg) · [Journal record](https://doi.org/10.1109/TAFFC.2026.3734474) |
+
+The case links open source folders on GitHub and interactive pages in the local README. Both studies use supplied figures. They are independent template demonstrations. No images are generated in the browser.
+
+### Run the showcase
+
+Use Node 22.12+ and npm. From the repository root run
 
 ~~~sh
 npm ci
-npm run dev
+npm run showcase
+npm run preview:showcase
 ~~~
 
-Open the printed URL. Try the comparison divider, move across a sample to inspect the same region in every column, or select a synchronized clip pair. Use Copy link to keep the selected view. The color filters and chart values are examples.
+Open [the gallery](http://127.0.0.1:5191/#examples), [Garments2Look](http://127.0.0.1:5191/examples/garments2look/), [Emotion-Director](http://127.0.0.1:5191/examples/emotion-director/) or [this README](http://127.0.0.1:5191/readme/). The showcase is a separate local build. It leaves your own paper and the normal Pages build alone.
 
-## Build a page with an assistant
+## Start with AI
 
-Open the repository in your coding assistant. Give it access to your manuscript and approved figures outside the public folder. Paste this request.
+Open the repository in your coding assistant. Give it access to the manuscript and the figures you can share. Paste the following request.
 
-> Follow skills/academic-project-page/SKILL.md. Build a local page from the supplied paper and approved figures. Preserve author order and the scope of the claims. Flag conflicting or missing information. Choose only interactions supported by the material. Run checks and show me the local preview and diff. Do not publish.
+> Use skills/academic-project-page/SKILL.md to build a local website for my paper. Check the publication version and author order first. Find the central question and design the page around the figure that answers it. Preserve limitations and credits. Show me the desktop and mobile previews, source discrepancies and diff. Do not publish.
 
-The assistant reads the paper. This repository builds the page locally from a reviewed manifest. No API key, model backend or global skill installation is required. Check your assistant's own data handling before sharing a confidential draft.
+1. **Match the publication.** Check title, byline, author notes and figure numbers against the intended manuscript and official record.
+2. **Choose the interaction.** Follow one sample across methods, synchronize matched videos, or give a theorem enough space to read.
+3. **Review the result.** Inspect links, claims, captions, light and dark screenshots, keyboard controls and narrow layouts.
 
-## Build manually
+The [authoring skill](skills/academic-project-page/SKILL.md) runs through your own assistant. The template has no model API key or upload service. Check your assistant’s data handling before using a confidential manuscript. Keep private sources outside the repository.
 
-Create paper.json at the repository root. This minimal example is synthetic.
+## Build by hand
+
+Create a UTF-8 file named paper.json at the repository root. This small example uses fictional content.
 
 ~~~json
 {
@@ -37,13 +54,29 @@ Create paper.json at the repository root. This minimal example is synthetic.
 }
 ~~~
 
-Restart the dev server. Add only approved assets to public/paper and refer to them as paper/figure.jpg. Follow the [manifest contract](skills/academic-project-page/references/content.md) for a teaser, richer sections, method comparisons, video, splats, citation and social preview metadata. Leave out unavailable fields. Without a manifest the gallery is shown. Set PAPER_FILE for an alternate manifest.
+Run npm run dev and open the printed URL. Restart the server after changing the manifest. Without paper.json the site opens the component gallery.
 
-## Author and lab navigation
+| You have | Add to paper.json |
+| --- | --- |
+| A key result | teaser with image, compare or video |
+| Matched image outputs | samples with ordered methods |
+| Time-aligned video | clips and fps |
+| A Gaussian scene | scene |
+| Text, figures or a citation | sections and bibtex |
+| Author, lab or institution pages | authors, homeLinks and institutions |
 
-The wordmark returns to the top. Add an optional homeLinks array to paper.json for a Home dropdown. Each entry has label and url plus optional role and logo. Add url to individual authors and use institutions for linked affiliations. Omit unknown URLs. Follow the [link protocol](skills/academic-project-page/references/links.md) before adding identifying information.
+Put approved files under public/paper and use paths like paper/figure.jpg. Leave out missing data. Read the [manifest contract](skills/academic-project-page/references/content.md), [link protocol](skills/academic-project-page/references/links.md) and [version checklist](skills/academic-project-page/references/versions.md).
 
-## Verify and preview
+<details>
+<summary><strong>See the default component gallery</strong></summary>
+
+![Paperform default template with a draggable before-and-after figure](docs/template.jpg)
+
+The default example uses illustrative data and filters. It also includes Markdown, equations, charts, tables, synchronized playback, a mesh viewer and a Gaussian splat viewer. Use aligned clips with matching frame rates on a server with HTTP range support. The video controls are for visual inspection.
+
+</details>
+
+## Verify and deploy
 
 ~~~sh
 npx playwright install chromium
@@ -51,22 +84,20 @@ npm run verify
 npm run preview
 ~~~
 
-Use PW_CHANNEL=msedge with an installed Edge browser instead of installing Chromium. The checks validate inputs, build the site, exercise controls, and inspect 390px and 1440px layouts. Review source accuracy and media rights yourself. External links and the correctness of research claims are not verified automatically.
+Set PW_CHANNEL to msedge to use installed Edge. Verification checks the manifest, builds the selected site and exercises 390px and 1440px layouts. Inspect scientific accuracy, rights and external links separately.
 
-| Command | Result |
+| Command | Output |
 | --- | --- |
-| npm run check | Validate the selected manifest and run negative tests |
-| npm run build | Produce dist with selected assets |
-| npm test | Test the current dist on a temporary local server |
-| npm run demo | Produce the gallery in dist-demo even when paper.json exists |
-| npm run preview -- --outDir dist-demo | Serve that gallery locally |
+| npm run check | Manifest validation and negative tests |
+| npm run build | Selected site in dist |
+| npm run demo | Default template in dist-demo |
+| npm run showcase | Local README, gallery and both studies in dist-showcase |
+| npm test | Browser checks for the selected dist |
 
-For synchronized playback, host videos with HTTP range support. Use aligned clips with matching frame rates. The viewer is intended for visual inspection. For custom research widgets see [the component guide](skills/academic-project-page/references/components.md).
+The workflow checks pull requests and pushes. A successful push build on main publishes dist to gh-pages. GitHub project paths are detected automatically. Set VITE_BASE to / for a custom root domain or /repo/ for a subpath. Provide a canonical URL ending in a slash for social image resolution. See [showcase notes](examples/README.md) before preparing a separate multi-page deployment.
 
-## Deployment
+## Contribute and credit
 
-The workflow checks pull requests and pushes. Only a successful push build on main deploys dist to gh-pages. Configure GitHub Pages to serve that branch. GitHub repository subpaths are detected automatically. Set VITE_BASE to / for a root custom domain or /name/ for another subpath. The optional canonical URL should include the trailing slash.
+[Contribution guide](CONTRIBUTING.md) · [Source and license inventory](NOTICES.md) · [Release checks](docs/RELEASE.md)
 
-## Credits and terms
-
-Inspired by [Nerfies](https://nerfies.github.io/). Website content retains the original [CC BY-SA 4.0 notice](https://creativecommons.org/licenses/by-sa/4.0/). Third-party images, videos, models, fonts and dependencies may have separate terms. Replace demonstration content before publication. No additional software license is granted here.
+Inspired by [Nerfies](https://nerfies.github.io/). The original website carries a [CC BY-SA 4.0 notice](https://creativecommons.org/licenses/by-sa/4.0/). No separate software license is declared. Third-party figures, media, fonts and models retain their respective terms. Check reuse rights before redistribution.

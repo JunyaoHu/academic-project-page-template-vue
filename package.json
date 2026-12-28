@@ -10,10 +10,11 @@
     "check": "node skills/academic-project-page/scripts/check.mjs && node --test tests/manifest.test.mjs",
     "test": "playwright test",
     "demo": "vite build --mode demo --outDir dist-demo",
-    "verify": "npm run check && npm run build && npm test"
+    "verify": "npm run check && npm run build && npm test",
+    "showcase": "node scripts/showcase.mjs",
+    "preview:showcase": "vite preview --outDir dist-showcase --host 127.0.0.1 --port 5191 --strictPort"
   },
   "dependencies": {
-    "@element-plus/icons-vue": "^2.3.1",
     "@mdx-js/rollup": "^3.1.0",
     "@mkkellogg/gaussian-splats-3d": "^0.4.6",
     "echarts": "^5.4.3",
@@ -32,6 +33,7 @@
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "@vitejs/plugin-vue": "^6.1.2",
+    "marked": "^16.4.2",
     "rehype-highlight": "^7.0.2",
     "vite": "^7.3.8"
   }

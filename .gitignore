@@ -31,3 +31,6 @@ yarn.lock
 /test-results/
 /playwright-report/
 /dist-demo/
+
+/dist-showcase/
+/.case-build-*/

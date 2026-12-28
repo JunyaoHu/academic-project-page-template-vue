@@ -2,7 +2,7 @@
 import HomeLinks from './HomeLinks.vue'
 import {ref,onMounted} from 'vue'
 import {project} from './project'
-const links=[['abstract','Abstract'],...project.groups.map(g=>[g.id,({visuals:'Visuals',media:'Media',spatial:'3D',results:'Results'})[g.id]||g.title]),...(project.sections||[]).map((s,i)=>['part-'+i,s.title]),...(!project.abstract||project.bibtex?[['citation','Cite']]:[])]
+const links=[...(import.meta.env.VITE_SHOWCASE==='yes'&&!project.abstract?[['examples','Examples']]:[]),['abstract','Abstract'],...project.groups.map(g=>[g.id,({visuals:'Visuals',media:'Media',spatial:'3D',results:'Results'})[g.id]||g.title]),...(project.sections||[]).map((s,i)=>['part-'+i,s.title]),...(!project.abstract||project.bibtex?[['citation','Cite']]:[])]
 const current=ref('')
 const percent=ref(0)
 const scheme=matchMedia('(prefers-color-scheme: dark)')

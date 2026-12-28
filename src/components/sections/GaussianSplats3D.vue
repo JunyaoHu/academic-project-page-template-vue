@@ -1,4 +1,12 @@
 <script setup lang="ts">
+import { ElRow } from 'element-plus/es/components/row/index.mjs'
+import { ElCol } from 'element-plus/es/components/col/index.mjs'
+import { ElDivider } from 'element-plus/es/components/divider/index.mjs'
+import { ElButton } from 'element-plus/es/components/button/index.mjs'
+import 'element-plus/theme-chalk/el-row.css'
+import 'element-plus/theme-chalk/el-col.css'
+import 'element-plus/theme-chalk/el-divider.css'
+import 'element-plus/theme-chalk/el-button.css'
 import { onBeforeUnmount, ref } from 'vue'
 
 const props = defineProps({ src: { type: String, default: '3dgs/cotton-mirror.splat' } })

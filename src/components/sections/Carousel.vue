@@ -1,3 +1,11 @@
+<script setup>
+import { ElRow } from 'element-plus/es/components/row/index.mjs'
+import { ElCol } from 'element-plus/es/components/col/index.mjs'
+import { ElImage } from 'element-plus/es/components/image/index.mjs'
+import 'element-plus/theme-chalk/el-row.css'
+import 'element-plus/theme-chalk/el-col.css'
+import 'element-plus/theme-chalk/el-image.css'
+</script>
 <script>
 import { Swiper, SwiperSlide} from 'swiper/vue';
 import { Navigation, Pagination, Autoplay} from 'swiper/modules';

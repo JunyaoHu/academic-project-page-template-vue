@@ -41,7 +41,7 @@ export function loadPage(path = process.env.PAPER_FILE || 'paper.json', forceDem
     return {page:demo,files}
   }
   const p=JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''))
-  keys(p,'title authors venue affiliation links abstract teaser samples clips fps scene sections bibtex canonical homeLinks institutions authorNote')
+  keys(p,'title authors venue affiliation links abstract teaser samples clips fps scene sections bibtex canonical homeLinks institutions authorNote'+(process.env.SHOWCASE_CASE==='emotion-director'?' scenes art pipeline':''))
   text(p.title,'title');text(p.abstract,'abstract')
   if(!Array.isArray(p.authors)||!p.authors.length)fail('Authors required')
   for(const a of p.authors){ keys(a,'name url');text(a.name,'author');if(a.url)link(a.url) }
@@ -75,7 +75,12 @@ export function loadPage(path = process.env.PAPER_FILE || 'paper.json', forceDem
   if(p.samples){
     if(!Array.isArray(p.samples)||!p.samples.length)fail('Empty samples')
     for(const s of p.samples){
-      keys(s,'methods')
+      if(process.env.SHOWCASE_CASE==='garments2look'){
+        keys(s,'methods items question')
+        text(s.question,'inspection cue')
+        if(!s.items?.length || s.methods?.[3]?.name!=='Ground truth')fail('Missing outfit data')
+        for(const item of s.items){text(item.name,'item');asset(item.src)}
+      } else keys(s,'methods')
       if(!Array.isArray(s.methods)||s.methods.length<2)fail('Need two methods')
       for(const m of s.methods){keys(m,'name src');text(m.name,'method');asset(m.src)}
       if(new Set(s.methods.map(m=>m.src)).size!==s.methods.length)fail('Duplicate comparison image')
@@ -93,6 +98,16 @@ export function loadPage(path = process.env.PAPER_FILE || 'paper.json', forceDem
   for(const s of p.sections||[]){
     keys(s,'title text image alt');text(s.title,'section title');text(s.text,'section text')
     if(s.image){asset(s.image);text(s.alt,'alt text')}
+  }
+  if(p.scenes){
+    if(p.scenes.length!==2 || p.art?.length!==3)fail('Expected two scenes and three art comparisons')
+    for(const s of p.scenes){
+      text(s.input,'input');text(s.name,'scene')
+      if(s.frames?.length!==4)fail('Four emotions per scene required')
+      for(const f of s.frames){asset(f.src);text(f.name,'emotion');text(f.prompt,'rewrite');if(!/^#[a-f0-9]{6}$/i.test(f.color))fail('Invalid color')}
+    }
+    for(const a of p.art){asset(a.original);asset(a.styled);text(a.name,'emotion')}
+    asset(p.pipeline)
   }
   return {page:p,files}
 }

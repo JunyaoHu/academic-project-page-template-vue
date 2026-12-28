@@ -1,4 +1,7 @@
 <script setup>
+import { ElTable } from 'element-plus/es/components/table/index.mjs'
+import { ElTableColumn } from 'element-plus/es/components/table/index.mjs'
+import 'element-plus/theme-chalk/el-table.css'
 import { tableData } from './results'
 const columns = {model:'Model',params:'Params',value_a:'Value A',value_b:'Value B'}
 function sortValue(row, key) {

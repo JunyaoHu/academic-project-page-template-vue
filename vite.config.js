@@ -34,6 +34,8 @@ export default defineConfig(({mode}) => {
     if(page.teaser && page.teaser.type!=='video')meta.push({property:'og:image',content:new URL(page.teaser.src,page.canonical).href})
   }
   return {
+  define:{__SHOWCASE_SAMPLES__:JSON.stringify(process.env.VITE_SHOWCASE==='yes' && mode==='demo'
+    ? JSON.parse(readFileSync('examples/garments2look/paper.json','utf8')).samples : [])},
   build:{copyPublicDir:false},
 
   plugins: [

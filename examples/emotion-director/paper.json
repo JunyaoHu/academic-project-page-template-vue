@@ -1,0 +1,181 @@
+{
+  "title": "Emotion-Director: From Emotion-Aware Image Generation to Art Design",
+  "authors": [
+    {
+      "name": "Guoli Jia¹*",
+      "url": "https://scholar.google.cz/citations?user=A6V0JDAAAAJ"
+    },
+    {
+      "name": "Junyao Hu²*",
+      "url": "https://junyaohu.github.io/"
+    },
+    {
+      "name": "Xinwei Long¹",
+      "url": "https://scholar.google.com/citations?user=gSA_egQAAAAJ"
+    },
+    {
+      "name": "Kai Tian¹"
+    },
+    {
+      "name": "Kaikai Zhao¹³",
+      "url": "https://scholar.google.com/citations?user=hDGrCp8AAAAJ"
+    },
+    {
+      "name": "Zhaoxiang Liu³"
+    },
+    {
+      "name": "Kai Wang³"
+    },
+    {
+      "name": "Shiguo Lian³"
+    },
+    {
+      "name": "Kaiyan Zhang¹⁴",
+      "url": "https://iseesaw.github.io/"
+    },
+    {
+      "name": "Ning Ding¹",
+      "url": "https://www.stingning.cn/"
+    },
+    {
+      "name": "Bowen Zhou¹⁵†",
+      "url": "https://scholar.google.com/citations?user=h3Nsz6YAAAAJ"
+    }
+  ],
+  "venue": "IEEE Transactions on Affective Computing · 2026",
+  "bibtex": "@article{jia2026emotiondirector,\n  title = {Emotion-Director: From Emotion-Aware Image Generation to Art Design},\n  author = {Jia, Guoli and Hu, Junyao and Long, Xinwei and Tian, Kai and Zhao, Kaikai and Liu, Zhaoxiang and Wang, Kai and Lian, Shiguo and Zhang, Kaiyan and Ding, Ning and Zhou, Bowen},\n  journal = {IEEE Transactions on Affective Computing},\n  year = {2026},\n  doi = {10.1109/TAFFC.2026.3734474}\n}",
+  "institutions": [
+    {
+      "label": "¹ Tsinghua University",
+      "url": "https://www.tsinghua.edu.cn/en/"
+    },
+    {
+      "label": "² The Hong Kong Polytechnic University",
+      "url": "https://www.polyu.edu.hk/"
+    },
+    {
+      "label": "³ China Unicom"
+    },
+    {
+      "label": "⁴ Frontis.AI"
+    },
+    {
+      "label": "⁵ Shanghai AI Laboratory",
+      "url": "https://www.shlab.org.cn/"
+    }
+  ],
+  "authorNote": "* Equal contribution   ·   † Corresponding author",
+  "homeLinks": [
+    {
+      "label": "Guoli Jia",
+      "role": "Co-first author · Scholar",
+      "url": "https://scholar.google.cz/citations?user=A6V0JDAAAAJ"
+    },
+    {
+      "label": "Junyao Hu",
+      "role": "Co-first author",
+      "url": "https://junyaohu.github.io/"
+    },
+    {
+      "label": "Shanghai AI Laboratory",
+      "role": "Affiliation",
+      "url": "https://www.shlab.org.cn/"
+    },
+    {
+      "label": "More research",
+      "role": "Junyao Hu",
+      "url": "https://junyaohu.github.io/publication/"
+    }
+  ],
+  "links": [
+    {
+      "label": "Journal article",
+      "url": "https://doi.org/10.1109/TAFFC.2026.3734474"
+    },
+    {
+      "label": "Earlier preprint",
+      "url": "https://arxiv.org/abs/2512.19479"
+    }
+  ],
+  "abstract": "A mountain can evoke awe or anger. An image generator may instead associate the mountain with a single feeling, or describe an emotion in words that leave no visible trace. Emotion-Director addresses both shortcuts by rewriting the prompt around concrete visual cues and conditioning diffusion on visual and textual signals together.",
+  "scenes": [
+    {
+      "name": "Mountain",
+      "input": "A mountain peak surrounded by the sky.",
+      "frames": [
+        {
+          "name": "Awe",
+          "src": "paper/awe.jpeg",
+          "prompt": "A mountain peak surrounded by the sky, rising sharply straight into towering bright white clouds.",
+          "color": "#9ddfff"
+        },
+        {
+          "name": "Excitement",
+          "src": "paper/excitement.jpeg",
+          "prompt": "A mountain peak surrounded by the sky, climbers standing on the summit with arms raised, cheering loudly, flags fluttering.",
+          "color": "#ffd06c"
+        },
+        {
+          "name": "Anger",
+          "src": "paper/anger.jpeg",
+          "prompt": "A mountain peak surrounded by the sky, violent red storm clouds colliding, jagged lightning tearing through the atmosphere.",
+          "color": "#ff7357"
+        },
+        {
+          "name": "Sadness",
+          "src": "paper/sadness.jpeg",
+          "prompt": "A mountain peak surrounded by the sky, a bare tree standing alone on the summit, a single crow perched silently on its branch.",
+          "color": "#bbbdff"
+        }
+      ]
+    },
+    {
+      "name": "Bicycle",
+      "input": "A bicycle parked on the street.",
+      "frames": [
+        {
+          "name": "Amusement",
+          "src": "paper/amusement.jpeg",
+          "prompt": "A bicycle parked on the street, decorated with colorful stickers and ribbons dangling from the handlebars.",
+          "color": "#ffb1d7"
+        },
+        {
+          "name": "Contentment",
+          "src": "paper/contentment.jpeg",
+          "prompt": "A bicycle parked on the street, the metal frame shining softly, scene calm and quietly pleasing.",
+          "color": "#ffcf75"
+        },
+        {
+          "name": "Disgust",
+          "src": "paper/disgust.jpeg",
+          "prompt": "A bicycle parked on the street, the metal frame dented and scratched violently, piles of trash scattered along the roadside.",
+          "color": "#c8e887"
+        },
+        {
+          "name": "Fear",
+          "src": "paper/fear.jpeg",
+          "prompt": "A bicycle parked on the street under flickering streetlights, the area completely empty with no people around.",
+          "color": "#ff887c"
+        }
+      ]
+    }
+  ],
+  "art": [
+    {
+      "name": "Sadness",
+      "original": "paper/base0.jpeg",
+      "styled": "paper/style0.jpeg"
+    },
+    {
+      "name": "Contentment",
+      "original": "paper/base1.jpeg",
+      "styled": "paper/style1.jpeg"
+    },
+    {
+      "name": "Awe",
+      "original": "paper/base2.jpeg",
+      "styled": "paper/style2.jpeg"
+    }
+  ],
+  "pipeline": "paper/pipeline.png"
+}

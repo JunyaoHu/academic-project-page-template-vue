@@ -1,6 +1,10 @@
 <script setup>
+import { ElBacktop } from 'element-plus/es/components/backtop/index.mjs'
+import 'element-plus/theme-chalk/el-backtop.css'
 import Institutions from './Institutions.vue'
 import { defineAsyncComponent, ref, onMounted } from 'vue'
+import Showcase from './Showcase.vue'
+const showcase=import.meta.env.VITE_SHOWCASE==='yes'
 import Reader from './Reader.vue'
 import Teaser from './Teaser.vue'
 
@@ -58,11 +62,14 @@ onMounted(()=>{
         </div>
         <Institutions/>
         <div class="actions">
-          <a v-for="link in p.links" :key="link.label" :href="link.url">{{link.label}}</a>
+          <a v-if="showcase && !p.abstract" href="#examples">Explore examples ↓</a>
+          <a v-if="showcase && !p.abstract" href="readme/">README ↗</a>
+          <a v-for="link in (showcase && !p.abstract ? p.links.slice(0,1) : p.links)" :key="link.label" :href="link.url">{{link.label}}</a>
         </div>
       </section>
     </div>
     <Teaser v-if="p.teaser"/>
+    <Showcase v-if="showcase && !p.abstract"/>
     <section id="abstract" class="panel prose"><template v-if="p.abstract"><h2>Abstract</h2><p>{{p.abstract}}</p></template><Abstract v-else/></section>
     <section v-for="(group,index) in p.groups" :id="group.id" :key="group.id" class="panel">
       <button class="share" @click="share(group.id)">{{copied===group.id?'Copied ✓':'↗ Copy link'}}</button>

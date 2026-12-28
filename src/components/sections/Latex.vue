@@ -1,4 +1,5 @@
 <script setup>
+import 'katex/dist/katex.min.css'
 import { VueLatex } from 'vatex'
 </script>
 <template>
