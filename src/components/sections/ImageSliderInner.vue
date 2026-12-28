@@ -19,7 +19,7 @@ const outputImagePath = './image_inner/real.jpg';
                 <VueCompareImage 
                     :left-image="inputImagePath" 
                     :right-image="outputImagePath"
-                    :hover="true"
+                    :hover="false"
                 />
             </el-row>
         </el-col>

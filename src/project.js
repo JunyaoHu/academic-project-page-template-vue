@@ -1,14 +1,29 @@
 export const project = {
-  // Set to 'minimal', 'cinematic' or 'editorial' to publish a paper directly.
-  theme: null,
-  title: 'Field Notes',
-  subtitle: 'Visualizing continuous surfaces with point clouds',
-  authors: 'Alex Chen · Mira Patel · Jamie Lee',
-  venue: 'Illustrative project · Demo data',
-  image: '',
-  links: [],
-  sections: [
-    {title:'Abstract', text:'How do individual points become a continuous surface? This interactive template uses a synthetic landscape to illustrate how sampling density, perspective and color shape our perception of depth.'},
-    {title:'Method', text:'The illustration samples a height field along a sequence of parallel curves. Each curve is drawn with a thin line and a row of points. Increasing the size of the foreground points creates a sense of distance.'}
+  title: 'Academic Project Page',
+  venue: 'Open-source template  /  Vue 3',
+  authors: [{ name: 'Junyao Hu', url: 'https://junyaohu.github.io/' }],
+  affiliation: 'Interactive figures, video and 3D for research papers',
+  links: [
+    { label: 'Source code ↗', url: 'https://github.com/JunyaoHu/academic-project-page-template-vue' },
+    { label: 'BibTeX', url: '#citation' }
+  ],
+  commentEnv: '',
+  groups: [
+    { id:'visuals', title:'Visual comparisons', items:[
+      ['ImageSliderInner','Before & after'], ['ImageSlider','Sequence'],
+      ['ImageSelector','Image selector'], ['SeletionForComparison','Compare objects']
+    ]},
+    { id:'media', title:'Gallery & video', items:[
+      ['Carousel','Gallery'], ['Video','Video']
+    ]},
+    { id:'spatial', title:'Explore in 3D', items:[
+      ['GaussianSplats3D','Gaussian splats'], ['Model3D','3D models']
+    ]},
+    { id:'method', title:'Method', items:[
+      ['Latex','Equations'], ['Markdown','Markdown']
+    ]},
+    { id:'results', title:'Quantitative results', items:[
+      ['Echart','Chart'], ['Table','Table'], ['Collapse','Discussion']
+    ]}
   ]
 }

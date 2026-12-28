@@ -88,7 +88,7 @@ async function load() {
           <a href="https://github.com/mkkellogg/GaussianSplats3D" target="_blank">GaussianSplats3D</a>,
           we can visualize 3DGS models here.
           </p>
-          <el-col :xs="16" :sm="21" style="margin: 0px auto;">
+          <el-col :xs="24" :sm="24" style="margin: 0px auto;">
             <div class="scene">
               <div ref="host" class="viewport"></div>
               <div v-if="state !== 'ready'" class="overlay" aria-live="polite">
@@ -111,6 +111,7 @@ async function load() {
 
 <style scoped>
 .scene {
+  width: 100%;
   position: relative;
   aspect-ratio: 16 / 9;
   min-height: 220px;

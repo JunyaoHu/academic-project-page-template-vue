@@ -1,6 +1,5 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-const { kind } = defineProps({ kind: {default: 0} })
 const canvas = ref()
 let observer
 onMounted(() => {
@@ -15,28 +14,9 @@ function draw() {
   const w = el.width = el.clientWidth*d, h = el.height = el.clientHeight*d
   if (!w || !h) return
   const ctx = el.getContext('2d')
-  const {sin,cos,PI,exp} = Math
+  const {sin,cos,exp} = Math
   let seed = 92
   const rand = () => (seed = seed*16807%2147483647)/2147483647
-  if(kind===1 || kind===2) {
-    ctx.translate(w/2,h/2)
-    const r = Math.min(w/3.4,h/2.6)
-    ctx.scale(r,r)
-    for(let i=0;i<42000;i++){
-      const a=rand()*2*PI, b=rand()*2*PI
-      if(kind===1){
-        const t=rand()**1.5*2.8, angle=t*3.6+(i%3)*2*PI/3+rand()*.62
-        const x=t*cos(angle),y=.48*t*sin(angle)+(rand()-.5)*.26
-        ctx.fillStyle=i%6?'#879dff99':'#fff7db'
-        ctx.fillRect(x+.46*y,y-.25*x,rand()*.016,.009)
-      }else{
-        const t=.87+.34*cos(3*a)+.16*cos(b)
-        ctx.fillStyle=sin(a*3+b)>0?'#d8472388':'#83123399'
-        ctx.fillRect(t*cos(a*2),t*sin(a*2)*.78+.29*sin(3*a)+.15*sin(b),.012,.012)
-      }
-    }
-    return
-  }
   // Sample a height field from back to front, with fine contour lines.
   const step=Math.max(2.6*d,w/640)
   for(let j=0;j<112;j++){

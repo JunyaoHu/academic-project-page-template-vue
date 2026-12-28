@@ -1,8 +1,10 @@
-# Paperform · v2 local preview
+# Academic Project Page · v2
 
-Use Node 22, run `npm ci` and `npm run dev`. Open the printed URL to preview the gallery. Edit [src/project.js](src/project.js) and set theme to minimal, cinematic or editorial to show a paper directly. See [AGENTS.md](AGENTS.md) for the content schema. The AI button copies instructions for your own assistant. No paper is uploaded by this site.
+Run `npm ci` with Node 22, then `npm run dev`. Open the printed URL. All examples now live on one page. The old theme and legacy query strings are ignored.
 
-The original Vue examples are available at `?legacy`. Their assets still ship in the build. The instructions below describe that original demo.
+Edit [src/project.js](src/project.js) for metadata, links, comments and the order of figures. Edit the abstract in src/components/mds/abstract.mdx. Each figure uses one or more components from src/components/sections. The chart and table share results.js. Use only verified paper data. See [AGENTS.md](AGENTS.md) for AI editing guidance.
+
+Run `npm run build` and `npm run preview` to check the production version. Public assets are copied even for unused components.
 
 ---
 
@@ -110,84 +112,17 @@ If you want to update your website again, you can edit your website locally and 
 
 Open the cloned repository and give your assistant the paper and approved assets. Try this prompt:
 
-> Read src/components/Main.vue and the section components. Use my paper to update the title, authors, affiliations, abstract, links and BibTeX. Preserve author order. List any missing information instead of inventing it. Remove unused demos and matching navigation links. Check the banner, footer and index.html for template metadata. Run npm run build and preview at mobile and desktop widths. Show me the diff before publishing.
+> Read src/App.vue and src/project.js and the section components. Use my paper to update the title, authors, affiliations, abstract, links and BibTeX. Preserve author order. List any missing information instead of inventing it. Remove unused demos and matching navigation links. Check the banner, footer and index.html for template metadata. Run npm run build and preview at mobile and desktop widths. Show me the diff before publishing.
 
 ### 3D Gaussian splats
 
-Click **Explore in 3D** to download the scene. To change it, put a file in public/3dgs/ and use `<GaussianSplats3D src="3dgs/example.splat" />` in Main.vue. Adjust the camera and scale in GaussianSplats3D.vue for your capture.
+Click **Explore in 3D** to download the scene. To change it, put a file in public/3dgs/ and change the default src in src/components/sections/GaussianSplats3D.vue. Adjust the camera and scale in GaussianSplats3D.vue for your capture.
 
 If loading fails, open the model link in the error panel. A 404 or HTML page usually means a wrong base path, filename case or missing deployed file. The bundled cotton-mirror.splat is 8,695,296 bytes. If the file is correct, check the browser console for WebGL or worker errors.
 
-## How to edit this template?
+## Comments
 
-- Edit the content `<scripts>` in `.vue`, I have wrote some useful comments.
-
-For example, you can change the original content to your own info (like paper's tile, logo, your name, your address, and the guidance buttons of your other materials) in `src/components/sections/Title.vue`
-
-```
-const logo = ''
-const title = ''
-const title_color = ''
-const title_supp = ''
-const title_supp_color = ''
-const btn_color = ''
-const authors = [
-  {
-    name: "",
-    icon: "",
-    homepage: "",
-    address_flag: ""
-  },
-  ...
-]
-
-const addresses = [
-  {
-    address_flag: "",
-    name: "",
-    icon: "",
-    homepage: ""
-  },
-  ...
-]
-
-const news = ""
-
-const emphases = [
-  "",
-  ...
-]
-
-const buttons = [
-  {
-    disabled: ,
-    name: "",
-    component: ,
-  },
-   ...
-]
-```
-
-- If you want to change the layout and use other components, you can read Element Plus Doc (https://element-plus.org/zh-CN/component/overview.html).
-
-## How to deploy your own comment area?
-
-> Twikoo is divided into two parts: cloud functions and front-end. To integrate Twikoo on your website, you need to deploy both cloud functions and front-end at the same time. Please pay attention to keeping the two versions consistent when deploying.
-
-There we have deploy the front-end for you, you should only build your own cloud functions.
-
-See [here](https://twikoo.js.org/backend.html) for more details. We recomment that you use [vercel](https://twikoo.js.org/backend.html#vercel-%E9%83%A8%E7%BD%B2) to do this. This can be more arbitrary, depending on you.
-
-After building your own cloud functions, you can edit the config in `src/components/sections/Comment.vue`:
-
-```
-// Fill in envId for Tencent Cloud environment; fill in address for Vercel environment (https://xxx.versel.app)
-envId: 'https://<YOUR WEBSITE LINK>.vercel.app', 
-// default: 'ap-shanghai'，Tencent Cloud: 'ap-shanghai' / 'ap-guangzhou'; Vercel: ''
-region: '', 
-// comment area language， more supported languages: https://github.com/twikoojs/twikoo/blob/main/src/client/utils/i18n/index.js
-lang: 'zh-CN',
-```
+Set commentEnv in src/project.js to your own Twikoo environment ID or service URL. Leave it blank to disable comments.
 
 ## Star History
 
